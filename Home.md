@@ -10,5 +10,5 @@ http://dev.mysql.com/downloads/mysql/
   ```
   install.packages("mgcv")
   ```
-2. Download the tar file from cran
+2. Download the tar file from cran http://cran.r-project.org/web/packages/RMySQL/index.html
 3. Find your R home directory (using terminal):
