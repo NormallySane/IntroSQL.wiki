@@ -6,7 +6,7 @@ http://dev.mysql.com/downloads/mysql/
 
 ### Installing RMySQL on Mac and Linux
 
-1. Make sure you have the R package DBI installed first. In R console:
+1. Make sure you have the R package DBI installed first. In R console:  
   ```R
   install.packages("mgcv")
   ```
