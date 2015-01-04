@@ -10,9 +10,9 @@
 
 1. Open terminal
 2. Go to home directory
-    1. Enter the command
+    1. Enter the command  
         `cd ~`
-3. Type
+3. Type  
     `git clone https://github.com/NormallySane/IntroSQL.git`
 
 #### Using ipython notebook
@@ -100,7 +100,7 @@ __Relational Database:__ A relational database is a system organized in tables
 containing records (rows) related to other records in other tables. Each entity
 having attributes (columns also called fields) which give additional information
 on an entity.
-![alt text](Images/RelationalDatabase.png)
+![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/RelationalDatabase.png)
 
 __Field, Attribute (Column)__: An individual piece of data stored in a table.
 
@@ -130,10 +130,10 @@ __E__ refers to _entity_: An object
 __R__ refers to _relationship_: As in how objects relate to each other.
 
 Each entity has properties associated with every instance of an object.
-![alt text](Images/ER_Model.png)
+![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/ER_Model.png)
 
 Objects are related to each other through relationships:
-![alt text](Images/ER_Model2.png)
+![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/ER_Model2.png)
 
 ### E-R Relationships
 
@@ -176,10 +176,10 @@ for the event, time and location of the event, and a budget,
 3. as well as a list of expenses for the event
 
 A report of the event would look something like:
-![alt text](Images/Event_report.png)
+![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/Event_report.png)
 
 We first need to tabulate the data:
-![alt text](Images/Event_report_table.png)
+![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/Event_report_table.png)
 However this is not enough, the data is not in a form that can be easily
 recognized by computers.
 - How do you add new events?
@@ -194,7 +194,7 @@ single value from that domain
 __Example:__ To bring the data into 1st normalized form we need to break the
 table into two tables: Event, and Expenses:
 
-![alt text](Images/Event_report_table_1st.png)
+![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/Event_report_table_1st.png)
 - This contains all of the information before but is more organized for the
 computers to deal with
 - Still not enough, a mispelling of an event or type could make the database
@@ -210,7 +210,7 @@ Event table again.
 Let's break the table so we get important description of the events (name, type,
 presenter, organizer, etc.) and a list of members that attended each event.
 
-![alt text](Images/Event_report_table_2nd.png)
+![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/Event_report_table_2nd.png)
 - Attendance is 2nd normalized form if we consider the primary key as the tuple
 of event and quest ID.
 - Attendance still has redundant information, several members can attend
@@ -225,11 +225,11 @@ __Example:__ The information on each member (name, email, etc.) is not
 determined by the event. We need to break the attendance table to bring into 3rd
 normalized form: attendance and members.
 
-![alt text](Images/Event_report_table_3rd.png)
+![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/Event_report_table_3rd.png)
 
-### Primary Keys and Foriegn Keys
+### Primary Keys and Foreign Keys
 
-We can reconstruct the orignal table by joining tables, foreign keys with what
+We can reconstruct the original table by joining tables, foreign keys with what
 they reference (primary keys).
 - We can only construct an instance of a foreign keys if their is already an
 instance of their reference
@@ -240,7 +240,7 @@ __Primary key:__ A tuple of columns that uniquely define each row in a table.
 (Red items below)
 __Foreign key:__ A tuple of columns identifying a relationship to another table.
 (Blue items below)
-![alt text](Images/primary_keys.png)
+![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/primary_keys.png)
 
 
 ## Relational Algebra Operations
@@ -292,7 +292,7 @@ words
 and ends with a ';'
 - We will be used a database based on Stats Club, supplied with fake data:
 
-![alt text](Images/StatClubTables.png)
+![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/StatClubTables.png)
 
 ## Data Types
 
@@ -645,7 +645,7 @@ a function to each group
     - In the SELECT portion of the statement, you can only list the grouped
 column(s) and aggregate functions on them.
 
-![alt text](Images/Group By.png)
+![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/Group By.png)
 
 ```sql
 SELECT col1, col2, ..., aggregate_function
