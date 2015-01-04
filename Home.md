@@ -118,9 +118,9 @@ __(Virtual) View:__ A named query saved into memory and performed whenever it i
 named. Some SQL servers have materialized views that permanently save the data
 for faster access.
 
-__Primary key:__ A tuple of columns that uniquely define each row in a table.
+__Primary key:__ A tuple of columns that uniquely define each row in a table.  
 
-__Foreign key:__ A tuple of columns identifying a relationship to another table.
+__Foreign key:__ A tuple of columns identifying a relationship to another table.  
 
 ## The E-R Model
 
@@ -129,10 +129,12 @@ databases.
 __E__ refers to _entity_: An object
 __R__ refers to _relationship_: As in how objects relate to each other.
 
-Each entity has properties associated with every instance of an object.
+Each entity has properties associated with every instance of an object.  
+
 ![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/ER_Model.png)
 
-Objects are related to each other through relationships:
+Objects are related to each other through relationships:  
+
 ![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/ER_Model2.png)
 
 ### E-R Relationships
@@ -155,10 +157,10 @@ many possible instances of object B.
 ## Normalization
 
 __Database Normalization__ is a process in relational databases to minimize
-redundacy. Data can be constructed so that additions, deletions, and
+redundancy. Data can be constructed so that additions, deletions, and
 modifications can be made in just one table.
 
-Data goes through three forms until it is fully utilizied by a  relational
+Data goes through three forms until it is fully utilized by a  relational
 database:
 
 1. __First Normalized Form:__ Each attribute contains only atomic values and
@@ -170,12 +172,13 @@ entity it is describing (dependent on the primary key).
 by any other non-primary key attributes.
 
 __Example:__ For each event for Stats Club we have:
-1. a list of attendies along with some basic information (email, ect.),
+1. a list of attendees along with some basic information (email, ect.),
 2. the event's name, type (social or education), the roles for Stats Club execs
 for the event, time and location of the event, and a budget,
 3. as well as a list of expenses for the event
 
-A report of the event would look something like:
+A report of the event would look something like:  
+
 ![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/Event_report.png)
 
 We first need to tabulate the data:
@@ -197,7 +200,7 @@ table into two tables: Event, and Expenses:
 ![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/Event_report_table_1st.png)
 - This contains all of the information before but is more organized for the
 computers to deal with
-- Still not enough, a mispelling of an event or type could make the database
+- Still not enough, a misspelling of an event or type could make the database
 think there is a new event
 
 ### 2nd Normalization
@@ -237,9 +240,11 @@ instance of their reference
 they reference
 
 __Primary key:__ A tuple of columns that uniquely define each row in a table.
-(Red items below)
+(Red items below)  
+
 __Foreign key:__ A tuple of columns identifying a relationship to another table.
-(Blue items below)
+(Blue items below)  
+
 ![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/primary_keys.png)
 
 
@@ -257,7 +262,8 @@ values is common between them)
 
 𝜃__-Join and Equijoin:__ Join tuples from two different tables where some binary
 condition (𝜃 = {≥, ≤, >, <, =}) between two tables attributes is true. When 𝜃 is
-=, the join is called an equijoin.
+=, the join is called an equijoin.  
+
 $$\theta=\left\{ \ge,\le,<,>,=\right\}$$
 
 __Set Operations:__ Set theory's unions, set difference, and cartesian product
