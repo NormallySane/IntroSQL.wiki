@@ -3222,8 +3222,7 @@ functions. Here are some random functions in SQLite:
 | __LENGTH(col)__ | Return length of string column |
 | __LOWER(col)__ | Return the string column in lower case |
 | __UPPER(col)__ | Return the string column in upper case |
-| __RANDOM()__ |        A pseudo-random integer between -9223372036854775808 and
-+9223372036854775807 |
+| __RANDOM()__ |        A pseudo-random integer between -9223372036854775808 and +9223372036854775807 |
 
 
 ## ORDER BY Clause
