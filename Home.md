@@ -2592,7 +2592,7 @@ FROM exec;
     <tr>
       <th>0</th>
       <td>    Darrell Aucoin</td>
-      <td>  daucoin</td>
+      <td>  darrell.aucoin</td>
     </tr>
     <tr>
       <th>1</th>
