@@ -1,6 +1,12 @@
-# Intro to SQL: A Brief Introduction</h2>
+<head>
+<script type="text/javascript"
+  src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
 
-## Darrell Aucoin</h3>
+</head>
+# Intro to SQL: A Brief Introduction
+
+## Darrell Aucoin
 
 ## Stats Club
 
