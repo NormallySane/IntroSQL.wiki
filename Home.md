@@ -80,7 +80,7 @@ kaggle competitions)
 ## Different Implementations of SQL
 
 __[MySQL](http://www.mysql.com/):__ Highly popular open source SQL
-implementation. Most of the examples here use MySQL.
+implementation.
 
 __[PostgreSQL](http://www.postgresql.org/):__ Open source SQL designed around
 letting users create User Defined Functions (UDF).
