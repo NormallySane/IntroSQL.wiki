@@ -3266,5 +3266,6 @@ LIMIT no_of_rows OFFSET row_num
 - How to create a database
     - Creating tables
     - Creating constraints
+    - Indices
     - Views
     - How to insert, delete, alter, drop, etc. data in a table
