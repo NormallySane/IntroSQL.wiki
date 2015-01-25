@@ -174,8 +174,7 @@ only a single value from that domain. i.e. The data is in the form of a table
 with no merged columns or rows.
 2. __Second Normalized Form:__ Each attribute in the table is dependent on the
 entity it is describing (dependent on the primary key).
-3. __Third Normalized Form:__ All non-primary key attributes is not determined
-by any other non-primary key attributes.
+3. __Third Normalized Form:__ All non-primary key attributes are not determined by any other non-primary key attributes.
 
 __Example:__ For each event for Stats Club we have:
 1. a list of attendees along with some basic information (email, ect.),
@@ -227,8 +226,7 @@ multiple events or none at all
 
 ### 3rd Normalization
 
-__Third Normalized Form:__ All non-primary key attributes is not determined by
-any other non-primary key attributes.
+__Third Normalized Form:__ All non-primary key attributes are not determined by any other non-primary key attributes.
 
 __Example:__ The information on each member (name, email, etc.) is not
 determined by the event. We need to break the attendance table to bring into 3rd
