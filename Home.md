@@ -175,9 +175,9 @@ entity it is describing (dependent on the primary key).
 by any other non-primary key attributes.
 
 __Example:__ For each event for Stats Club we have:  
-1. a list of attendees along with some basic information (email, ect.),
+1. a list of attendees along with some basic information (email, etc.),  
 2. the event's name, type (social or education), the roles for Stats Club execs
-for the event, time and location of the event, and a budget,
+for the event, time and location of the event, and a budget,  
 3. as well as a list of expenses for the event
 
 A report of the event would look something like:
