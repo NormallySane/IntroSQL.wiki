@@ -260,21 +260,20 @@ __Foreign key:__ A tuple of columns identifying a relationship to another table
 
 ## Relational Algebra Operations
 
-__Projection ($\pi$):__ Returns a subset of columns.
+__Projection:__ Returns a subset of columns.
 
-__Selection ($\sigma$):__ Returns only entities where some condition is true.
+__Selection:__ Returns only entities where some condition is true.
 
-__Rename ($\rho$):__ Rename an attribute.
+__Rename:__ Rename an attribute.
 
 __Natural Join:__ Tuples from one table is joined to tuples from another table
 based on common attributes (at least one column with the same name and possible
 values is common between them)
 
-$\theta$__-Join and Equijoin:__ Join tuples from two different tables where some
-binary condition ($\theta$ = {≥, ≤, >, <, =}) between two tables attributes is
-true. When $\theta$ is =, the join is called an equijoin.
+Θ__-Join and Equijoin:__ Join tuples from two different tables where some
+binary condition (Θ = {≥, ≤, >, <, =}) between two tables attributes is
+true. When Θ is =, the join is called an equijoin.
 
-$$\displaystyle \theta=\left\{ \ge,\le,<,>,=\right\}$$
 
 __Set Operations:__ Set theory's unions, set difference, and cartesian product
 of tuples performed on tuples of different tables.
