@@ -22,7 +22,7 @@ highlighted)
 ```python
 import pandas as pd   
 import sqlite3 as sql  
-con = sql.connect('stats_club3.db')  
+con = sql.connect('stats_club.db')  
 ```
 
 #### Using SQLite Browser
