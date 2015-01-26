@@ -160,7 +160,7 @@ many possible instances of object B.
 ## Normalization
 
 __Database Normalization__ is a process in relational databases to minimize
-redundacy. Data can be constructed so that additions, deletions, and
+redundancy. Data can be constructed so that additions, deletions, and
 modifications can be made in just one table.
 
 Data goes through three forms until it is fully utilizied by a  relational
@@ -174,8 +174,8 @@ entity it is describing (dependent on the primary key).
 3. __Third Normalized Form:__ All non-primary key attributes are not determined
 by any other non-primary key attributes.
 
-__Example:__ For each event for Stats Club we have:
-1. a list of attendies along with some basic information (email, ect.),
+__Example:__ For each event for Stats Club we have:  
+1. a list of attendees along with some basic information (email, ect.),
 2. the event's name, type (social or education), the roles for Stats Club execs
 for the event, time and location of the event, and a budget,
 3. as well as a list of expenses for the event
