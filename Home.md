@@ -113,9 +113,6 @@ __Result set:__ A non-persistent table, usually the result of a query.
 
 __Subquery:__ A query that returns a table to another query.
 
-<center>
-![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/RelationalDatabase.png)
-</center>
 __(Virtual) View:__ A named query saved into memory and performed whenever it is
 named. Some SQL servers have materialized views that permanently save the data
 for faster access.
