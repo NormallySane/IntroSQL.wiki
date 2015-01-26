@@ -35,6 +35,8 @@
 
 ####[Joining Tables](https://github.com/NormallySane/IntroSQL/wiki#joins)  
 [CROSS JOIN](https://github.com/NormallySane/IntroSQL/wiki#cross-join)  
+[INNER JOIN](https://github.com/NormallySane/IntroSQL/wiki#inner-join)  
+  [ON Clause](https://github.com/NormallySane/IntroSQL/wiki#on-clause)  
 
 ####[Set Operations](https://github.com/NormallySane/IntroSQL/wiki#set-operations)  
 ####[Subqueries](https://github.com/NormallySane/IntroSQL/wiki#subqueries)  
