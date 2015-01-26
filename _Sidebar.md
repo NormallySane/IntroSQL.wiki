@@ -1,4 +1,4 @@
-[Motivation](https://github.com/NormallySane/IntroSQL/wiki#motivation)  
+####[Motivation](https://github.com/NormallySane/IntroSQL/wiki#motivation)  
 [Different Implementations of SQL](https://github.com/NormallySane/IntroSQL/wiki#different-implementations-of-sql)  
 ##Theory  
 [Relational Databases](https://github.com/NormallySane/IntroSQL/wiki#relational-databases)  
