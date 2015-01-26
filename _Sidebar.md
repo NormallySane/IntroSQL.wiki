@@ -1,0 +1,1 @@
+[Motivation](https://github.com/NormallySane/IntroSQL/wiki#motivation)
