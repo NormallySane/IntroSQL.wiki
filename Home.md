@@ -1,35 +1,7 @@
+# Introduction to SQL
+Presented by: Darrell Aucoin (University of Waterloo Stats Club)
 
-<head>
-
-<script type="text/javascript"
-  src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-
-MML_HTMLorMML">
-</script>
-
-</head>
-
-<center>
-
-<p class="gap05"<p>
-<h1>Intro to SQL:</h1>
-<h2>A Brief Introduction</h2>
-
-<p class="gap05"<p>
-<h3>Darrell Aucoin</h3>
-
-<h3>Stats Club</h3>
-
-<p class="gap2"<p>
-
-</center>
-
-<style type="text/css">
-.input_prompt, .input_area, .output_prompt {
-    display:none !important;
-}
-</style>
-
-# How to Follow Along
+## How to Follow Along
 
 #### Get the material  
 
@@ -3282,8 +3254,7 @@ functions. Here are some random functions in SQLite:
 | __LENGTH(col)__ | Return length of string column |  
 | __LOWER(col)__ | Return the string column in lower case |  
 | __UPPER(col)__ | Return the string column in upper case |  
-| __RANDOM()__ |        A pseudo-random integer between -9223372036854775808 and
-+9223372036854775807 |
+| __RANDOM()__ |        A pseudo-random integer between -9223372036854775808 and +9223372036854775807 |
 
 
 ## ORDER BY Clause
@@ -3326,4 +3297,3 @@ LIMIT no_of_rows OFFSET row_num
     - Indices
     - Views
     - How to insert, delete, alter, drop, etc. data in a table
-
