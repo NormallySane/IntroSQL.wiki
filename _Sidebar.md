@@ -20,11 +20,22 @@
 
 ####[Data Types](https://github.com/NormallySane/IntroSQL/wiki#data-types)  
 ####[Projection (SELECT Clause)](https://github.com/NormallySane/IntroSQL/wiki#projection-select-clause)  
+[DISTINCT Prefix](https://github.com/NormallySane/IntroSQL/wiki#distinct-prefix)  
+[Aliases](https://github.com/NormallySane/IntroSQL/wiki#alias)  
+
 ####[Selection (WHERE Clause)](https://github.com/NormallySane/IntroSQL/wiki#selection-where-clause)  
+[Predicate Operators](https://github.com/NormallySane/IntroSQL/wiki#prediate-operators)  
+[LIKE Predicate](https://github.com/NormallySane/IntroSQL/wiki#like-predicate)  
+[AND, OR Operators](https://github.com/NormallySane/IntroSQL/wiki#and-or-operators)  
+
 ####[GROUP BY Clause (Aggregation)](https://github.com/NormallySane/IntroSQL/wiki#group-by-clause)  
 [HAVING Clause (Filtering using Aggregation)](https://github.com/NormallySane/IntroSQL/wiki#having-clause)  
+[Aggregate Functions](https://github.com/NormallySane/IntroSQL/wiki#aggregate-functions)  
+[GROUP BY with ROLLUP/CUBE](https://github.com/NormallySane/IntroSQL/wiki#group-by-with-rollup--cube)  
 
 ####[Joining Tables](https://github.com/NormallySane/IntroSQL/wiki#joins)  
+[CROSS JOIN](https://github.com/NormallySane/IntroSQL/wiki#cross-join)  
+
 ####[Set Operations](https://github.com/NormallySane/IntroSQL/wiki#set-operations)  
 ####[Subqueries](https://github.com/NormallySane/IntroSQL/wiki#subqueries)  
 ####[WITH Clause](https://github.com/NormallySane/IntroSQL/wiki#with-clause)  
