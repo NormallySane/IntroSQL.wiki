@@ -1,13 +1,13 @@
-####[Motivation](https://github.com/NormallySane/IntroSQL/wiki#motivation)  
-####[Different Implementations of SQL](https://github.com/NormallySane/IntroSQL/wiki#different-implementations-of-sql)  
+[Motivation](https://github.com/NormallySane/IntroSQL/wiki#motivation)  
+[Different Implementations of SQL](https://github.com/NormallySane/IntroSQL/wiki#different-implementations-of-sql)  
 
 ##Theory  
 
-####[Relational Databases](https://github.com/NormallySane/IntroSQL/wiki#relational-databases)  
-####[The E-R Model](https://github.com/NormallySane/IntroSQL/wiki#the-e-r-model)  
+1. [Relational Databases](https://github.com/NormallySane/IntroSQL/wiki#relational-databases)  
+2. [The E-R Model](https://github.com/NormallySane/IntroSQL/wiki#the-e-r-model)  
 [E-R Relationships](https://github.com/NormallySane/IntroSQL/wiki#e-r-relationships)  
   
-####[Normalization](https://github.com/NormallySane/IntroSQL/wiki#normalization)  
+[Normalization](https://github.com/NormallySane/IntroSQL/wiki#normalization)  
 [1st Normalization](https://github.com/NormallySane/IntroSQL/wiki#1st-normalization)  
 [2nd Normalization](https://github.com/NormallySane/IntroSQL/wiki#2nd-normalization)  
 [3rd Normalization](https://github.com/NormallySane/IntroSQL/wiki#3rd-normalization)  
