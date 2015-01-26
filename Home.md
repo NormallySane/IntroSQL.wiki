@@ -3009,9 +3009,9 @@ __independent__.
 correlated is executed before.
 
 3. In general, for speed of execution:  
-$$\mbox{Correlated subquery}\prec\mbox{Non-Correlated
-subquery}\prec\mbox{Joins}$$
-
+<center>
+Correlated subquery << Non-Correlated subquery << Joins
+</center>
 
 ## WITH Clause
 
