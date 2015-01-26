@@ -47,10 +47,10 @@ appears
 5. Make sure you execute the following python commands (shift + enter with block
 highlighted)
 
-```
-import pandas as pd
-import sqlite3 as sql
-con = sql.connect('stats_club3.db')
+```python
+import pandas as pd   
+import sqlite3 as sql  
+con = sql.connect('stats_club3.db')  
 ```
 
 #### Using SQLite Browser
@@ -304,7 +304,8 @@ values is common between them)
 $\theta$__-Join and Equijoin:__ Join tuples from two different tables where some
 binary condition ($\theta$ = {≥, ≤, >, <, =}) between two tables attributes is
 true. When $\theta$ is =, the join is called an equijoin.
-$$\theta=\left\{ \ge,\le,<,>,=\right\}$$
+
+$$\displaystyle \theta=\left\{ \ge,\le,<,>,=\right\}$$
 
 __Set Operations:__ Set theory's unions, set difference, and cartesian product
 of tuples performed on tuples of different tables.
@@ -418,14 +419,15 @@ __SELECT Statement:__ The SELECT statement returns a table of values (sometimes
 empty) as specified in the statement.
 
 __SELECT Clause:__ The SELECT clause of a SELECT statement specifies the columns
-for the result set.
-```
+for the result set.  
+
+```sql
 SELECT col1, col2, ...
 FROM tables;
 ```
 - We can also specify all columns form a table
 
-```
+```sql
 SELECT *
 FROM tables;
 ```
@@ -436,9 +438,9 @@ __Expressions:__ Expressions of columns/literals
 __Functions:__ Built in functions in SQL (ROUND(), etc.)
 __User Defined Functions:__ Functions that a user can create within SQL to run
 
-__Example:__ What are the names, type, times and locations for Stats Club?
+__Example:__ What are the names, type, times and locations for Stats Club?  
 
-```
+```sql
 SELECT name, type, start_time, end_time, location
 FROM event;
 ```
@@ -529,8 +531,9 @@ FROM event;
 
 ### DISTINCT Prefix
 
-In the SELECT clause we can specify to return only distinct tuples of columns
-```
+In the SELECT clause we can specify to return only distinct tuples of columns  
+
+```sql
 SELECT DISTINCT col1, col2, ...
 FROM tables;
 ```
@@ -540,16 +543,18 @@ FROM tables;
 #### Column Alias
 
 To increase the readability of SQL as well as the result set, we can give
-columns new names:
-```
+columns new names:  
+
+```sql
 SELECT col AS new_name
 FROM tables;
 ```
 
 #### Table Alias
 
-We can also give tables new names as well:
-```
+We can also give tables new names as well:  
+
+```sql
 SELECT t1.col1, t2.col2, ...
 FROM table1 AS t1, table2 AS t2;
 ```
@@ -561,7 +566,7 @@ FROM table1 AS t1, table2 AS t2;
 __WHERE__ clauses filters the result set, removing rows where the condition
 returns either FALSE or NULL.
 
-```
+```sql
 SELECT col1, col2, ...
 FROM tables
 WHERE condition;
@@ -569,7 +574,7 @@ WHERE condition;
 
 __Example:__ What Stats Club events are social?
 
-```
+```sql
 SELECT name, type, start_time, end_time, location
 FROM event
 WHERE type = 'social';
@@ -636,7 +641,7 @@ LIKE predicates
 
 __Example:__ What Stats Club members has a name begining with F?
 
-```
+```sql
 SELECT *
 FROM member
 WHERE name LIKE 'F%';
@@ -688,7 +693,7 @@ WHERE name LIKE 'F%';
 
 A group of filter conditions can be linked together with AND or OR operators.
 
-```
+```sql
 SELECT col1, col2, ...
 FROM tables
 WHERE (condition1 AND condition2 ) OR condition3;
@@ -704,7 +709,7 @@ column(s) and aggregate functions on them.
 ![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/Group By.png)
 </center>
 
-```
+```sql
 SELECT col1, col2, ..., aggregate_function
 FROM tables
 GROUP BY col1, col2, ...;
@@ -725,7 +730,7 @@ GROUP BY col1, col2, ...;
 
 __Example:__ What are the number of each type of event for Stats Club?
 
-```
+```sql
 SELECT type, COUNT(*) AS num_events
 FROM event
 GROUP BY type;
@@ -768,7 +773,7 @@ You can have a WHERE and HAVING clause in the same statement.
 __Example:__ How many Stats Club members are in each major where the major has
 at least 2 members?
 
-```
+```sql
 SELECT faculty, major, COUNT(*)
 FROM member
 GROUP BY faculty, major
@@ -836,7 +841,7 @@ applied to each level of the GROUP BY hierachy.
 - The ROLLUP operator is __NOT__ implemented in SQLite
 - Useful for making reports with totals and subtotals
 
-```
+```sql
 SELECT col1, col2, ..., aggregate_function
 FROM tables
 GROUP BY col1, col2, ... WITH ROLLUP;
@@ -868,15 +873,17 @@ joined along that column.
 
 ### CROSS JOIN
 
-__CROSS JOIN__ is the cartesian product of two tables
-```
+__CROSS JOIN__ is the cartesian product of two tables  
+
+```sql
 SELECT col1, col2, ...
 FROM table1 CROSS JOIN table2
 ```
 - if table1 has n rows and table2 has m rows, then the result set has n * m rows
 
-We can also get a CROSS JOIN by listing the tables seperated by a ','
-```
+We can also get a CROSS JOIN by listing the tables seperated by a ','  
+
+```sql
 SELECT col1, col2, ...
 FROM table1, table2
 ```
@@ -885,7 +892,7 @@ __Example:__ Suppose we are creating a games tourtament between Stats Club
 members where every member play every other member once. How can we create such
 a table?
 
-```
+```sql
 SELECT m1.name AS Player_1, m2.name  AS Player_2
 FROM member AS m1 CROSS JOIN member AS m2;
 ```
@@ -1216,7 +1223,7 @@ FROM member AS m1 CROSS JOIN member AS m2;
 However we have have players playing themselves, and rounds with  the same
 players in opposite roles. We just need to filter these out.  
 
-```
+```sql
 SELECT m1.name AS Player_1, m2.name  AS Player_2
 FROM member AS m1 CROSS JOIN member AS m2
 WHERE m1.name > m2.name;
@@ -1550,7 +1557,7 @@ WHERE m1.name > m2.name;
 __INNER JOIN__ Joins two tables where the join condition returns true. Discarded
 when returning false or NULL.  
 
-```
+```sql
 SELECT col1, col2, ...
 FROM table1 INNER JOIN table2 ON condition;
 ```
@@ -1576,7 +1583,7 @@ they are from)
     - Query is ordered by events_attended to show a comparison with a latter
 query
 
-```
+```sql
 SELECT at.name, at.faculty, at.major, COUNT(a.event) AS events_attended
 FROM (member AS m inner JOIN attendance AS a ON m.quest_id = a.member) AS at
 GROUP BY at.quest_id, at.name, at.faculty, at.major
@@ -1848,7 +1855,7 @@ mentioned.
 __Example:__ What are the names, their faculty and major of Stat Club members
 and how many events they attended?
 
-```
+```sql
 SELECT at.name, at.faculty, at.major, COUNT(a.event) AS events_attended
 FROM (member AS m LEFT OUTER JOIN attendance AS a ON m.quest_id = a.member) AS
 at
@@ -2120,7 +2127,7 @@ tables.
 
 __Example:__ What are the position and duties of each Stats Club exec?
 
-```
+```sql
 SELECT  e.name, e.position, ep.duties
 FROM exec AS e NATURAL JOIN exec_position AS ep;
 ```
@@ -2306,7 +2313,7 @@ are not in common with B.
 __UNION operator:__ Addition of one result set to another result set with the
 same number of attributes and types.  
 
-```
+```sql
 SELECT ... FROM ...
 UNION [ALL]
 SELECT ... FROM ...
@@ -2319,7 +2326,7 @@ members and execs.
 What are the names, email addresses, and phone numbers (if you have them) of all
 Stats Club members and execs?  
 
-```
+```sql
 SELECT name, email, NULL AS phone
 FROM member
 UNION
@@ -2608,7 +2615,7 @@ FROM exec;
 __INTERSECT operator:__ Returns only tuples that are in common between two
 result sets. Result sets must be equal in number and type of attributes.  
 
-```
+```sql
 SELECT ... FROM ...
 INTERSECT
 SELECT ... FROM ...
@@ -2617,7 +2624,7 @@ SELECT ... FROM ...
 __Example:__ What Stats Club execs have also signed up as Stats Club members?  
 
 
-```
+```sql
 SELECT name, quest_id
 FROM member
 INTERSECT
@@ -2672,7 +2679,7 @@ FROM exec;
 __EXCEPT operator:__ Returns the first result set minus anything it has in
 common with the second result set.  
 
-```
+```sql
 SELECT ... FROM ...
 EXCEPT [ALL]
 SELECT ... FROM ...
@@ -2688,7 +2695,7 @@ rows matching that row is removed
 __Example:__ What Stats Club members are not execs?  
 
 
-```
+```sql
 SELECT name, quest_id
 FROM member
 EXCEPT
@@ -2878,7 +2885,7 @@ itself will produce a result (including empty set). These are enclosed in '(',
 __Example:__ What Stats Club execs are in charge of making posters?  
 
 
-```
+```sql
 SELECT e.name, e.position
 FROM exec AS e
 WHERE e.questid IN (SELECT poster FROM event);
@@ -2933,7 +2940,7 @@ __Example:__ What majors do the current Stats Club execs enrolled in?
 execs  
 
 
-```
+```sql
 SELECT name, position,
 (SELECT faculty FROM member AS m WHERE m.quest_id = e.questid) AS faulty,
 (SELECT major FROM member AS m WHERE m.quest_id = e.questid) AS major
@@ -3044,7 +3051,7 @@ executed statement:
 several different places, it will only be executed once  
 
 
-```
+```sql
 WITH subquery_name [(colname1, ...)] AS
         (SELECT ...),
         subquery_name2 [(colname1, ...)] AS
@@ -3055,7 +3062,7 @@ SELECT ...
 __Example:__ Suppose you are doing a report for MathSoc detailing events, their
 budget, and expenses.
 
-```
+```sql
 WITH cost (event, expenses) AS
     (SELECT event, SUM(price)
     FROM expenses
@@ -3144,7 +3151,7 @@ FROM event AS e INNER JOIN cost ON e.name = cost.event;
 __CASE expressions:__ Similar to a series of if else statements executed for
 every entry in a table. A new value is returned for every row in the table.
 
-```
+```sql
 CASE [column]
         WHEN condition1 THEN result1
         WHEN condition2 THEN result2
@@ -3166,7 +3173,7 @@ averages, etc. of particular occurrences
 __Example:__ Suppose like before we are preparing a report for MathSoc, but now
 we want to give a warning if the event is over budget or not.
 
-```
+```sql
 WITH cost (event, expenses) AS
     (SELECT event, SUM(price)
     FROM expenses
@@ -3284,7 +3291,7 @@ functions. Here are some random functions in SQLite:
 __ORDER BY Clause:__ Rearranges the rows of a result set according to a tuple of
 columns.
 
-```
+```sql
 SELECT column-list
 FROM table_name
 ORDER BY column1, column2, .. columnN [ASC | DESC];
@@ -3297,14 +3304,14 @@ ORDER BY column1, column2, .. columnN [ASC | DESC];
 
 __LIMIT Clause:__ Restrict the result set to the first n of rows.
 
-```
+```sql
 SELECT column1, column2, columnN
 FROM table_name
 LIMIT no_of_rows
 ```
 - We can also offset where the restriction begins
 
-```
+```sql
 SELECT column1, column2, columnN
 FROM table_name
 LIMIT no_of_rows OFFSET row_num
@@ -3319,3 +3326,4 @@ LIMIT no_of_rows OFFSET row_num
     - Indices
     - Views
     - How to insert, delete, alter, drop, etc. data in a table
+
