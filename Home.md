@@ -606,9 +606,9 @@ WHERE type = 'social';
 
 LIKE predicates
 
-'\_' means a character of any type  
+__'\_'__ means a character of any type  
 
-'%' means between 0 or more characters of any type
+__'%'__ means between 0 or more characters of any type
 
 __Example:__ What Stats Club members has a name begining with F?
 
