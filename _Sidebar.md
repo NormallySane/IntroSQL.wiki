@@ -6,11 +6,10 @@
 1. [Relational Databases](https://github.com/NormallySane/IntroSQL/wiki#relational-databases)  
 2. [The E-R Model](https://github.com/NormallySane/IntroSQL/wiki#the-e-r-model)  
   1. [E-R Relationships](https://github.com/NormallySane/IntroSQL/wiki#e-r-relationships)  
-  
-4. [Normalization](https://github.com/NormallySane/IntroSQL/wiki#normalization)  
-[1st Normalization](https://github.com/NormallySane/IntroSQL/wiki#1st-normalization)  
-[2nd Normalization](https://github.com/NormallySane/IntroSQL/wiki#2nd-normalization)  
-[3rd Normalization](https://github.com/NormallySane/IntroSQL/wiki#3rd-normalization)  
+3. [Normalization](https://github.com/NormallySane/IntroSQL/wiki#normalization)  
+  1. [1st Normalization](https://github.com/NormallySane/IntroSQL/wiki#1st-normalization)  
+  2. [2nd Normalization](https://github.com/NormallySane/IntroSQL/wiki#2nd-normalization)  
+  3. [3rd Normalization](https://github.com/NormallySane/IntroSQL/wiki#3rd-normalization)  
 
 ####[Primary and Foreign Keys](https://github.com/NormallySane/IntroSQL/wiki#primary-keys-and-foriegn-keys)  
 ####[Relational Algebra Operations](https://github.com/NormallySane/IntroSQL/wiki#relational-algebra-operations)  
