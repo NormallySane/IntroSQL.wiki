@@ -124,9 +124,11 @@ __Foreign key:__ A tuple of columns identifying a relationship to another table
 ## The E-R Model
 
 The E-R (entity-relationship) Model is an _analysis tool_ for relational
-databases.
-__E__ refers to _entity_: An object
-__R__ refers to _relationship_: As in how objects relate to each other.
+databases.  
+
+__E__ refers to _entity_: An object  
+
+__R__ refers to _relationship_: As in how objects relate to each other.  
 
 Each entity has properties associated with every instance of an object.
 <center>
