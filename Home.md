@@ -332,8 +332,9 @@ but converted as necessary.
 __NULL__ The value is a NULL value. This is best thought of NULL is as the value
 is unknown.
 
-- if either x or y is NULL:
-$$x+y\implies\mbox{NULL}$$
+- if either x or y is NULL:  
+
+$$x+y\implies\mbox{NULL}$$  
 $$x>y\implies\mbox{NULL}$$
 
 ### SQL General Data Types
