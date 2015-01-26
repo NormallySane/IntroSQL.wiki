@@ -1,14 +1,33 @@
+
 <head>
+
 <script type="text/javascript"
-  src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+  src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-
+MML_HTMLorMML">
 </script>
 
 </head>
-# Intro to SQL: A Brief Introduction
 
-## Darrell Aucoin
+<center>
 
-## Stats Club
+<p class="gap05"<p>
+<h1>Intro to SQL:</h1>
+<h2>A Brief Introduction</h2>
+
+<p class="gap05"<p>
+<h3>Darrell Aucoin</h3>
+
+<h3>Stats Club</h3>
+
+<p class="gap2"<p>
+
+</center>
+
+<style type="text/css">
+.input_prompt, .input_area, .output_prompt {
+    display:none !important;
+}
+</style>
 
 # How to Follow Along
 
@@ -16,9 +35,9 @@
 
 1. Open terminal
 2. Go to home directory
-    1. Enter the command  
-        `cd ~`
-3. Type  
+    1. Enter the command
+    `cd ~`
+3. Type
     `git clone https://github.com/NormallySane/IntroSQL.git`
 
 #### Using ipython notebook
@@ -28,7 +47,7 @@ appears
 5. Make sure you execute the following python commands (shift + enter with block
 highlighted)
 
-```python
+```
 import pandas as pd
 import sqlite3 as sql
 con = sql.connect('stats_club3.db')
@@ -74,7 +93,7 @@ __Q:__ Why use SQLite?
 
 - Very easy to install
 - Easy to share (database is a single file)
-- Good practice SQL language with (can easily use it to preprocess data for
+- Good  SQL language to practice with (can easily use it to preprocess data for
 kaggle competitions)
 
 ## Different Implementations of SQL
@@ -106,7 +125,9 @@ __Relational Database:__ A relational database is a system organized in tables
 containing records (rows) related to other records in other tables. Each entity
 having attributes (columns also called fields) which give additional information
 on an entity.
+<center>
 ![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/RelationalDatabase.png)
+</center>
 
 __Field, Attribute (Column)__: An individual piece of data stored in a table.
 
@@ -120,13 +141,16 @@ __Result set:__ A non-persistent table, usually the result of a query.
 
 __Subquery:__ A query that returns a table to another query.
 
+<center>
+![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/RelationalDatabase.png)
+</center>
 __(Virtual) View:__ A named query saved into memory and performed whenever it is
 named. Some SQL servers have materialized views that permanently save the data
 for faster access.
 
-__Primary key:__ A tuple of columns that uniquely define each row in a table.  
+__Primary key:__ A tuple of columns that uniquely define each row in a table.
 
-__Foreign key:__ A tuple of columns identifying a relationship to another table.  
+__Foreign key:__ A tuple of columns identifying a relationship to another table.
 
 ## The E-R Model
 
@@ -135,13 +159,15 @@ databases.
 __E__ refers to _entity_: An object
 __R__ refers to _relationship_: As in how objects relate to each other.
 
-Each entity has properties associated with every instance of an object.  
-
+Each entity has properties associated with every instance of an object.
+<center>
 ![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/ER_Model.png)
+</center>
 
-Objects are related to each other through relationships:  
-
+Objects are related to each other through relationships:
+<center>
 ![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/ER_Model2.png)
+</center>
 
 ### E-R Relationships
 
@@ -163,10 +189,10 @@ many possible instances of object B.
 ## Normalization
 
 __Database Normalization__ is a process in relational databases to minimize
-redundancy. Data can be constructed so that additions, deletions, and
+redundacy. Data can be constructed so that additions, deletions, and
 modifications can be made in just one table.
 
-Data goes through three forms until it is fully utilized by a  relational
+Data goes through three forms until it is fully utilizied by a  relational
 database:
 
 1. __First Normalized Form:__ Each attribute contains only atomic values and
@@ -174,20 +200,24 @@ only a single value from that domain. i.e. The data is in the form of a table
 with no merged columns or rows.
 2. __Second Normalized Form:__ Each attribute in the table is dependent on the
 entity it is describing (dependent on the primary key).
-3. __Third Normalized Form:__ All non-primary key attributes are not determined by any other non-primary key attributes.
+3. __Third Normalized Form:__ All non-primary key attributes are not determined
+by any other non-primary key attributes.
 
 __Example:__ For each event for Stats Club we have:
-1. a list of attendees along with some basic information (email, ect.),
+1. a list of attendies along with some basic information (email, ect.),
 2. the event's name, type (social or education), the roles for Stats Club execs
 for the event, time and location of the event, and a budget,
 3. as well as a list of expenses for the event
 
-A report of the event would look something like:  
-
+A report of the event would look something like:
+<center>
 ![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/Event_report.png)
+</center>
 
 We first need to tabulate the data:
+<center>
 ![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/Event_report_table.png)
+</center>
 However this is not enough, the data is not in a form that can be easily
 recognized by computers.
 - How do you add new events?
@@ -202,10 +232,12 @@ single value from that domain
 __Example:__ To bring the data into 1st normalized form we need to break the
 table into two tables: Event, and Expenses:
 
+<center>
 ![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/Event_report_table_1st.png)
+</center>
 - This contains all of the information before but is more organized for the
 computers to deal with
-- Still not enough, a misspelling of an event or type could make the database
+- Still not enough, a mispelling of an event or type could make the database
 think there is a new event
 
 ### 2nd Normalization
@@ -218,7 +250,9 @@ Event table again.
 Let's break the table so we get important description of the events (name, type,
 presenter, organizer, etc.) and a list of members that attended each event.
 
+<center>
 ![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/Event_report_table_2nd.png)
+</center>
 - Attendance is 2nd normalized form if we consider the primary key as the tuple
 of event and quest ID.
 - Attendance still has redundant information, several members can attend
@@ -226,17 +260,20 @@ multiple events or none at all
 
 ### 3rd Normalization
 
-__Third Normalized Form:__ All non-primary key attributes are not determined by any other non-primary key attributes.
+__Third Normalized Form:__ All non-primary key attributes are not determined by
+any other non-primary key attributes.
 
 __Example:__ The information on each member (name, email, etc.) is not
 determined by the event. We need to break the attendance table to bring into 3rd
 normalized form: attendance and members.
 
+<center>
 ![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/Event_report_table_3rd.png)
+</center>
 
-### Primary Keys and Foreign Keys
+### Primary Keys and Foriegn Keys
 
-We can reconstruct the original table by joining tables, foreign keys with what
+We can reconstruct the orignal table by joining tables, foreign keys with what
 they reference (primary keys).
 - We can only construct an instance of a foreign keys if their is already an
 instance of their reference
@@ -244,34 +281,34 @@ instance of their reference
 they reference
 
 __Primary key:__ A tuple of columns that uniquely define each row in a table.
-(Red items below)  
-
+(Red items below)
 __Foreign key:__ A tuple of columns identifying a relationship to another table.
-(Blue items below)  
-
+(Blue items below)
+<center>
 ![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/primary_keys.png)
+</center>
 
 
 ## Relational Algebra Operations
 
-__Projection (__𝜋__):__ Returns a subset of columns.
+__Projection ($\pi$):__ Returns a subset of columns.
 
-__Selection (__𝜎__):__ Returns only entities where some condition is true.
+__Selection ($\sigma$):__ Returns only entities where some condition is true.
 
-__Rename (__𝜌__):__ Rename an attribute.
+__Rename ($\rho$):__ Rename an attribute.
 
 __Natural Join:__ Tuples from one table is joined to tuples from another table
 based on common attributes (at least one column with the same name and possible
 values is common between them)
 
-𝜃__-Join and Equijoin:__ Join tuples from two different tables where some binary
-condition (𝜃 = {≥, ≤, >, <, =}) between two tables attributes is true. When 𝜃 is
-=, the join is called an equijoin.  
-
+$\theta$__-Join and Equijoin:__ Join tuples from two different tables where some
+binary condition ($\theta$ = {≥, ≤, >, <, =}) between two tables attributes is
+true. When $\theta$ is =, the join is called an equijoin.
 $$\theta=\left\{ \ge,\le,<,>,=\right\}$$
 
 __Set Operations:__ Set theory's unions, set difference, and cartesian product
 of tuples performed on tuples of different tables.
+
 
 ## Constraints
 
@@ -301,8 +338,9 @@ words
 - SQL statements are processed as a whole (ignoring white space and new lines)
 and ends with a ';'
 - We will be used a database based on Stats Club, supplied with fake data:
-
+<center>
 ![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/StatClubTables.png)
+</center>
 
 ## Data Types
 
@@ -381,18 +419,18 @@ empty) as specified in the statement.
 
 __SELECT Clause:__ The SELECT clause of a SELECT statement specifies the columns
 for the result set.
-```sql
+```
 SELECT col1, col2, ...
 FROM tables;
 ```
 - We can also specify all columns form a table
 
-```sql
+```
 SELECT *
 FROM tables;
 ```
 
-In SELECT clauses, we can specify more than just columns:
+In SELECT clauses, we can specify more than just columns from a table:
 __Literials:__ Strings, numbers that are repeated for every row
 __Expressions:__ Expressions of columns/literals
 __Functions:__ Built in functions in SQL (ROUND(), etc.)
@@ -400,7 +438,7 @@ __User Defined Functions:__ Functions that a user can create within SQL to run
 
 __Example:__ What are the names, type, times and locations for Stats Club?
 
-```sql
+```
 SELECT name, type, start_time, end_time, location
 FROM event;
 ```
@@ -423,57 +461,65 @@ FROM event;
       <th>0</th>
       <td>             BOT</td>
       <td>      social</td>
-      <td> </td>
-      <td> </td>
-      <td> MC Comfy</td>
+      <td> 2015-01-28 19:00:00</td>
+      <td> 2015-01-28 22:00:00</td>
+      <td>   C &amp; D</td>
     </tr>
     <tr>
       <th>1</th>
       <td>             EOT</td>
       <td>      social</td>
-      <td> </td>
-      <td> </td>
-      <td>         </td>
+      <td>                None</td>
+      <td>                None</td>
+      <td>    None</td>
     </tr>
     <tr>
       <th>2</th>
       <td> Intro to Hadoop</td>
       <td> educational</td>
-      <td> </td>
-      <td> </td>
-      <td>         </td>
+      <td>                None</td>
+      <td>                None</td>
+      <td>    None</td>
     </tr>
     <tr>
       <th>3</th>
-      <td>    Intro to Pig</td>
+      <td>    Intro to SQL</td>
       <td> educational</td>
-      <td> </td>
-      <td> </td>
-      <td>         </td>
+      <td> 2015-02-05 18:00:00</td>
+      <td> 2015-02-05 19:30:00</td>
+      <td> MC-3003</td>
     </tr>
     <tr>
       <th>4</th>
-      <td>    Intro to SQL</td>
+      <td>       Prof Talk</td>
       <td> educational</td>
-      <td> </td>
-      <td> </td>
-      <td>         </td>
+      <td>                None</td>
+      <td>                None</td>
+      <td>    None</td>
     </tr>
     <tr>
       <th>5</th>
-      <td>       Prof Talk</td>
+      <td>  Intro to SQL 2</td>
       <td> educational</td>
-      <td> </td>
-      <td> </td>
-      <td>         </td>
+      <td>                None</td>
+      <td>                None</td>
+      <td>    None</td>
     </tr>
     <tr>
       <th>6</th>
-      <td>      R Tutorial</td>
+      <td>     Prof Talk 2</td>
       <td> educational</td>
-      <td> </td>
-      <td> </td>
-      <td>         </td>
+      <td>                None</td>
+      <td>                None</td>
+      <td>    None</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>     Prof Talk 3</td>
+      <td> educational</td>
+      <td>                None</td>
+      <td>                None</td>
+      <td>    None</td>
     </tr>
   </tbody>
 </table>
@@ -484,7 +530,7 @@ FROM event;
 ### DISTINCT Prefix
 
 In the SELECT clause we can specify to return only distinct tuples of columns
-```sql
+```
 SELECT DISTINCT col1, col2, ...
 FROM tables;
 ```
@@ -495,7 +541,7 @@ FROM tables;
 
 To increase the readability of SQL as well as the result set, we can give
 columns new names:
-```sql
+```
 SELECT col AS new_name
 FROM tables;
 ```
@@ -503,18 +549,19 @@ FROM tables;
 #### Table Alias
 
 We can also give tables new names as well:
-```sql
+```
 SELECT t1.col1, t2.col2, ...
 FROM table1 AS t1, table2 AS t2;
 ```
 - Very useful when tables have common names but different meanings
+
 
 ## Selection (WHERE Clause)
 
 __WHERE__ clauses filters the result set, removing rows where the condition
 returns either FALSE or NULL.
 
-```sql
+```
 SELECT col1, col2, ...
 FROM tables
 WHERE condition;
@@ -522,12 +569,11 @@ WHERE condition;
 
 __Example:__ What Stats Club events are social?
 
-```sql
+```
 SELECT name, type, start_time, end_time, location
 FROM event
 WHERE type = 'social';
 ```
-
 
 <div style="max-height:1000px;max-width:1500px;overflow:auto;">
 <table border="1" class="dataframe">
@@ -546,17 +592,17 @@ WHERE type = 'social';
       <th>0</th>
       <td> BOT</td>
       <td> social</td>
-      <td> </td>
-      <td> </td>
-      <td> MC Comfy</td>
+      <td> 2015-01-28 19:00:00</td>
+      <td> 2015-01-28 22:00:00</td>
+      <td> C &amp; D</td>
     </tr>
     <tr>
       <th>1</th>
       <td> EOT</td>
       <td> social</td>
-      <td> </td>
-      <td> </td>
-      <td>         </td>
+      <td>                None</td>
+      <td>                None</td>
+      <td>  None</td>
     </tr>
   </tbody>
 </table>
@@ -590,7 +636,7 @@ LIKE predicates
 
 __Example:__ What Stats Club members has a name begining with F?
 
-```sql
+```
 SELECT *
 FROM member
 WHERE name LIKE 'F%';
@@ -642,7 +688,7 @@ WHERE name LIKE 'F%';
 
 A group of filter conditions can be linked together with AND or OR operators.
 
-```sql
+```
 SELECT col1, col2, ...
 FROM tables
 WHERE (condition1 AND condition2 ) OR condition3;
@@ -654,10 +700,11 @@ WHERE (condition1 AND condition2 ) OR condition3;
 a function to each group
     - In the SELECT portion of the statement, you can only list the grouped
 column(s) and aggregate functions on them.
-
+<center>
 ![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/Group By.png)
+</center>
 
-```sql
+```
 SELECT col1, col2, ..., aggregate_function
 FROM tables
 GROUP BY col1, col2, ...;
@@ -678,12 +725,11 @@ GROUP BY col1, col2, ...;
 
 __Example:__ What are the number of each type of event for Stats Club?
 
-```sql
+```
 SELECT type, COUNT(*) AS num_events
 FROM event
 GROUP BY type;
 ```
-
 
 
 <div style="max-height:1000px;max-width:1500px;overflow:auto;">
@@ -699,7 +745,7 @@ GROUP BY type;
     <tr>
       <th>0</th>
       <td> educational</td>
-      <td> 5</td>
+      <td> 6</td>
     </tr>
     <tr>
       <th>1</th>
@@ -722,14 +768,12 @@ You can have a WHERE and HAVING clause in the same statement.
 __Example:__ How many Stats Club members are in each major where the major has
 at least 2 members?
 
-```sql
+```
 SELECT faculty, major, COUNT(*)
 FROM member
 GROUP BY faculty, major
 HAVING COUNT(*) >= 2;
 ```
-
-
 
 
 <div style="max-height:1000px;max-width:1500px;overflow:auto;">
@@ -792,11 +836,12 @@ applied to each level of the GROUP BY hierachy.
 - The ROLLUP operator is __NOT__ implemented in SQLite
 - Useful for making reports with totals and subtotals
 
-```sql
+```
 SELECT col1, col2, ..., aggregate_function
 FROM tables
 GROUP BY col1, col2, ... WITH ROLLUP;
 ```
+
 
 ## Joins
 
@@ -824,14 +869,14 @@ joined along that column.
 ### CROSS JOIN
 
 __CROSS JOIN__ is the cartesian product of two tables
-```sql
+```
 SELECT col1, col2, ...
 FROM table1 CROSS JOIN table2
 ```
 - if table1 has n rows and table2 has m rows, then the result set has n * m rows
 
 We can also get a CROSS JOIN by listing the tables seperated by a ','
-```sql
+```
 SELECT col1, col2, ...
 FROM table1, table2
 ```
@@ -840,11 +885,10 @@ __Example:__ Suppose we are creating a games tourtament between Stats Club
 members where every member play every other member once. How can we create such
 a table?
 
-```sql
+```
 SELECT m1.name AS Player_1, m2.name  AS Player_2
 FROM member AS m1 CROSS JOIN member AS m2;
 ```
-
 
 
 <div style="max-height:1000px;max-width:1500px;overflow:auto;">
@@ -1170,14 +1214,13 @@ FROM member AS m1 CROSS JOIN member AS m2;
 
 
 However we have have players playing themselves, and rounds with  the same
-players in opposite roles. We just need to filter these out.
-```sql
+players in opposite roles. We just need to filter these out.  
+
+```
 SELECT m1.name AS Player_1, m2.name  AS Player_2
 FROM member AS m1 CROSS JOIN member AS m2
 WHERE m1.name > m2.name;
 ```
-
-
 
 
 <div style="max-height:1000px;max-width:1500px;overflow:auto;">
@@ -1505,8 +1548,9 @@ WHERE m1.name > m2.name;
 ### INNER JOIN
 
 __INNER JOIN__ Joins two tables where the join condition returns true. Discarded
-when returning false or NULL.
-```sql
+when returning false or NULL.  
+
+```
 SELECT col1, col2, ...
 FROM table1 INNER JOIN table2 ON condition;
 ```
@@ -1532,14 +1576,12 @@ they are from)
     - Query is ordered by events_attended to show a comparison with a latter
 query
 
-```sql
+```
 SELECT at.name, at.faculty, at.major, COUNT(a.event) AS events_attended
-FROM (member AS m INNER JOIN attendance AS a ON m.quest_id = a.member) AS at
+FROM (member AS m inner JOIN attendance AS a ON m.quest_id = a.member) AS at
 GROUP BY at.quest_id, at.name, at.faculty, at.major
 ORDER BY events_attended;
 ```
-
-
 
 
 <div style="max-height:1000px;max-width:1500px;overflow:auto;">
@@ -1806,15 +1848,13 @@ mentioned.
 __Example:__ What are the names, their faculty and major of Stat Club members
 and how many events they attended?
 
-```sql
+```
 SELECT at.name, at.faculty, at.major, COUNT(a.event) AS events_attended
 FROM (member AS m LEFT OUTER JOIN attendance AS a ON m.quest_id = a.member) AS
 at
 GROUP BY at.quest_id, at.name, at.faculty, at.major
 ORDER BY events_attended;
 ```
-
-
 
 <div style="max-height:1000px;max-width:1500px;overflow:auto;">
 <table border="1" class="dataframe">
@@ -2080,11 +2120,10 @@ tables.
 
 __Example:__ What are the position and duties of each Stats Club exec?
 
-```sql
+```
 SELECT  e.name, e.position, ep.duties
 FROM exec AS e NATURAL JOIN exec_position AS ep;
 ```
-
 
 
 <div style="max-height:1000px;max-width:1500px;overflow:auto;">
@@ -2247,7 +2286,6 @@ FROM exec AS e NATURAL JOIN exec_position AS ep;
 </div>
 
 
-
 ## Set Operations
 
 Set operations create a combination of rows from 2 tables into one result set.
@@ -2266,8 +2304,9 @@ are not in common with B.
 ### UNION
 
 __UNION operator:__ Addition of one result set to another result set with the
-same number of attributes and types.
-```sql
+same number of attributes and types.  
+
+```
 SELECT ... FROM ...
 UNION [ALL]
 SELECT ... FROM ...
@@ -2278,17 +2317,15 @@ both result sets.
 __Example:__ Suppose are you need to contact everyone involved in Stats Club:
 members and execs.
 What are the names, email addresses, and phone numbers (if you have them) of all
-Stats Club members and execs?
+Stats Club members and execs?  
 
-```sql
+```
 SELECT name, email, NULL AS phone
 FROM member
 UNION
 SELECT name, email, phone
 FROM exec;
 ```
-
-
 
 
 <div style="max-height:1000px;max-width:1500px;overflow:auto;">
@@ -2569,24 +2606,24 @@ FROM exec;
 ### Intersection (INTERSECT Operator)
 
 __INTERSECT operator:__ Returns only tuples that are in common between two
-result sets. Result sets must be equal in number and type of attributes.
-```sql
+result sets. Result sets must be equal in number and type of attributes.  
+
+```
 SELECT ... FROM ...
 INTERSECT
 SELECT ... FROM ...
 ```
 
-__Example:__ What Stats Club execs have also signed up as Stats Club members?
+__Example:__ What Stats Club execs have also signed up as Stats Club members?  
 
-```sql
+
+```
 SELECT name, quest_id
 FROM member
 INTERSECT
 SELECT name, questid
 FROM exec;
 ```
-
-
 
 
 <div style="max-height:1000px;max-width:1500px;overflow:auto;">
@@ -2602,7 +2639,7 @@ FROM exec;
     <tr>
       <th>0</th>
       <td>    Darrell Aucoin</td>
-      <td>  darrell.aucoin</td>
+      <td>  darrell</td>
     </tr>
     <tr>
       <th>1</th>
@@ -2633,8 +2670,9 @@ FROM exec;
 ### Difference (EXCEPT Operator)
 
 __EXCEPT operator:__ Returns the first result set minus anything it has in
-common with the second result set.
-```sql
+common with the second result set.  
+
+```
 SELECT ... FROM ...
 EXCEPT [ALL]
 SELECT ... FROM ...
@@ -2647,17 +2685,16 @@ SELECT ... FROM ...
     - If B has a row in common with A then only the number of common rows in B
 rows matching that row is removed
 
-__Example:__ What Stats Club members are not execs?
+__Example:__ What Stats Club members are not execs?  
 
-```sql
+
+```
 SELECT name, quest_id
 FROM member
 EXCEPT
 SELECT name, questid
 FROM exec;
 ```
-
-
 
 <div style="max-height:1000px;max-width:1500px;overflow:auto;">
 <table border="1" class="dataframe">
@@ -2838,15 +2875,14 @@ __Non-Correlated Subquery:__ Any valid query within query that if executed by
 itself will produce a result (including empty set). These are enclosed in '(',
 ')' in __FROM__, __WHERE__, or __HAVING__ clauses.
 
-__Example:__ What Stats Club execs are in charge of making posters?
+__Example:__ What Stats Club execs are in charge of making posters?  
 
-```sql
+
+```
 SELECT e.name, e.position
 FROM exec AS e
 WHERE e.questid IN (SELECT poster FROM event);
 ```
-
-
 
 
 <div style="max-height:1000px;max-width:1500px;overflow:auto;">
@@ -2894,16 +2930,15 @@ clauses.
 
 __Example:__ What majors do the current Stats Club execs enrolled in?
 - The member table has the information on majors but exec has the information on
-execs
+execs  
 
-```sql
+
+```
 SELECT name, position,
 (SELECT faculty FROM member AS m WHERE m.quest_id = e.questid) AS faulty,
 (SELECT major FROM member AS m WHERE m.quest_id = e.questid) AS major
 FROM exec AS e;
 ```
-
-
 
 
 <div style="max-height:1000px;max-width:1500px;overflow:auto;">
@@ -2995,7 +3030,7 @@ __independent__.
 2. Correlated subquery is executed __concurrently__ with outer query, non-
 correlated is executed before.
 
-3. In general, for speed of execution:
+3. In general, for speed of execution:  
 $$\mbox{Correlated subquery}\prec\mbox{Non-Correlated
 subquery}\prec\mbox{Joins}$$
 
@@ -3006,9 +3041,10 @@ __WITH clause:__ Makes a non-correlated subquery look like a table in the
 executed statement:
 
 - Increases readability of the query as well as ensure that if it is used in
-several different places, it will only be executed once
+several different places, it will only be executed once  
 
-```sql
+
+```
 WITH subquery_name [(colname1, ...)] AS
         (SELECT ...),
         subquery_name2 [(colname1, ...)] AS
@@ -3019,7 +3055,7 @@ SELECT ...
 __Example:__ Suppose you are doing a report for MathSoc detailing events, their
 budget, and expenses.
 
-```sql
+```
 WITH cost (event, expenses) AS
     (SELECT event, SUM(price)
     FROM expenses
@@ -3027,7 +3063,6 @@ WITH cost (event, expenses) AS
 SELECT e.name, e.type, e.budget, cost.expenses
 FROM event AS e INNER JOIN cost ON e.name = cost.event;
 ```
-
 
 
 <div style="max-height:1000px;max-width:1500px;overflow:auto;">
@@ -3065,17 +3100,17 @@ FROM event AS e INNER JOIN cost ON e.name = cost.event;
     </tr>
     <tr>
       <th>3</th>
-      <td>    Intro to Pig</td>
-      <td> educational</td>
-      <td>  90.0</td>
-      <td>  62.63</td>
-    </tr>
-    <tr>
-      <th>4</th>
       <td>    Intro to SQL</td>
       <td> educational</td>
       <td>  90.0</td>
       <td> 102.77</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>  Intro to SQL 2</td>
+      <td> educational</td>
+      <td>  90.0</td>
+      <td>  62.63</td>
     </tr>
     <tr>
       <th>5</th>
@@ -3086,10 +3121,17 @@ FROM event AS e INNER JOIN cost ON e.name = cost.event;
     </tr>
     <tr>
       <th>6</th>
-      <td>      R Tutorial</td>
+      <td>     Prof Talk 2</td>
       <td> educational</td>
       <td>  90.0</td>
       <td>  77.21</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>     Prof Talk 3</td>
+      <td> educational</td>
+      <td>  90.0</td>
+      <td>  75.68</td>
     </tr>
   </tbody>
 </table>
@@ -3102,7 +3144,7 @@ FROM event AS e INNER JOIN cost ON e.name = cost.event;
 __CASE expressions:__ Similar to a series of if else statements executed for
 every entry in a table. A new value is returned for every row in the table.
 
-```sql
+```
 CASE [column]
         WHEN condition1 THEN result1
         WHEN condition2 THEN result2
@@ -3124,7 +3166,7 @@ averages, etc. of particular occurrences
 __Example:__ Suppose like before we are preparing a report for MathSoc, but now
 we want to give a warning if the event is over budget or not.
 
-```sql
+```
 WITH cost (event, expenses) AS
     (SELECT event, SUM(price)
     FROM expenses
@@ -3136,8 +3178,6 @@ SELECT e.name, e.type, e.budget, cost.expenses,
     END AS warning
 FROM event AS e INNER JOIN cost ON e.name = cost.event;
 ```
-
-
 
 
 <div style="max-height:1000px;max-width:1500px;overflow:auto;">
@@ -3179,19 +3219,19 @@ FROM event AS e INNER JOIN cost ON e.name = cost.event;
     </tr>
     <tr>
       <th>3</th>
-      <td>    Intro to Pig</td>
-      <td> educational</td>
-      <td>  90</td>
-      <td>  62.63</td>
-      <td>   On budget</td>
-    </tr>
-    <tr>
-      <th>4</th>
       <td>    Intro to SQL</td>
       <td> educational</td>
       <td>  90</td>
       <td> 102.77</td>
       <td> Over budget</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>  Intro to SQL 2</td>
+      <td> educational</td>
+      <td>  90</td>
+      <td>  62.63</td>
+      <td>   On budget</td>
     </tr>
     <tr>
       <th>5</th>
@@ -3203,10 +3243,18 @@ FROM event AS e INNER JOIN cost ON e.name = cost.event;
     </tr>
     <tr>
       <th>6</th>
-      <td>      R Tutorial</td>
+      <td>     Prof Talk 2</td>
       <td> educational</td>
       <td>  90</td>
       <td>  77.21</td>
+      <td>   On budget</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>     Prof Talk 3</td>
+      <td> educational</td>
+      <td>  90</td>
+      <td>  75.68</td>
       <td>   On budget</td>
     </tr>
   </tbody>
@@ -3220,13 +3268,15 @@ FROM event AS e INNER JOIN cost ON e.name = cost.event;
 There are many functions in SQLite and each implementation of SQL have different
 functions. Here are some random functions in SQLite:
 
-| Function | Description |
-|----------|-------------|
-| __ABS(col)__ | Absolute value of numeric column |
-| __LENGTH(col)__ | Return length of string column |
-| __LOWER(col)__ | Return the string column in lower case |
-| __UPPER(col)__ | Return the string column in upper case |
-| __RANDOM()__ |        A pseudo-random integer between -9223372036854775808 and +9223372036854775807 |
+
+| Function | Description |  
+|----------|-------------|  
+| __ABS(col)__ | Absolute value of numeric column |  
+| __LENGTH(col)__ | Return length of string column |  
+| __LOWER(col)__ | Return the string column in lower case |  
+| __UPPER(col)__ | Return the string column in upper case |  
+| __RANDOM()__ |        A pseudo-random integer between -9223372036854775808 and
++9223372036854775807 |
 
 
 ## ORDER BY Clause
@@ -3234,7 +3284,7 @@ functions. Here are some random functions in SQLite:
 __ORDER BY Clause:__ Rearranges the rows of a result set according to a tuple of
 columns.
 
-```sql
+```
 SELECT column-list
 FROM table_name
 ORDER BY column1, column2, .. columnN [ASC | DESC];
@@ -3247,14 +3297,14 @@ ORDER BY column1, column2, .. columnN [ASC | DESC];
 
 __LIMIT Clause:__ Restrict the result set to the first n of rows.
 
-```sql
+```
 SELECT column1, column2, columnN
 FROM table_name
 LIMIT no_of_rows
 ```
 - We can also offset where the restriction begins
 
-```sql
+```
 SELECT column1, column2, columnN
 FROM table_name
 LIMIT no_of_rows OFFSET row_num
