@@ -28,7 +28,7 @@ con = sql.connect('stats_club.db')
 #### Using SQLite Browser
 
 1. Open SQLite browser
-2. Open stats_club3.db database file in the downloaded directory
+2. Open stats_club.db database file in the downloaded directory
 3. Click on 'Execute SQL' tab
     1. Open SQL file stats_club.sql file in the downloaded directory
     2. Follow along with file, executing statement as topics dictate
