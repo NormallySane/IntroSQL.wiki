@@ -4,11 +4,24 @@
 SELECT *
 FROM table_name;
 ```
+#### Projection
+```sql
+SELECT tuple_of_column_names 
+FROM table_name;
+```
 #### Conditional Query
 ```sql
 SELECT *
 FROM table_name
 WHERE condition;
+```
+#### Grouping & Aggregation
+```sql
+SELECT *
+FROM table_name
+WHERE condition
+GROUP BY grouped_column_names
+HAVING aggregate_condition;
 ```
 #### Grouping
 ```sql
@@ -33,12 +46,6 @@ FROM table_name_1 AS t1 LEFT OUTER JOIN table_name_2 AS t2
 ```sql
 SELECT *
 FROM table_name_1 AS t1 RIGHT OUTER JOIN table_name_2 AS t2 
-  ON t1.column_name = t2.column_name;
-```
-#### OUTER JOIN
-```sql
-SELECT *
-FROM table_name_1 AS t1 LEFT OUTER JOIN table_name_2 AS t2 
   ON t1.column_name = t2.column_name;
 ```
 #### NATURAL JOIN
