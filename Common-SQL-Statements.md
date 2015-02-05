@@ -137,7 +137,19 @@ SELECT column_name_1, CASE column_name
   ...
   ELSE result_n
 END, column_name_2
+FROM table_name;
+```
+#### Ordering Rows
+```sql
+SELECT *
 FROM table_name
+ORDER BY column_name_1;
+```
+#### Ordering Rows
+```sql
+SELECT *
+FROM table_name
+LIMIT no_of_rows;
 ```
 # Datatypes
 For SQLite:  
