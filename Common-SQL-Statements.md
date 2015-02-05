@@ -6,7 +6,7 @@ FROM table_name;
 ```
 #### Projection
 ```sql
-SELECT tuple_of_column_names 
+SELECT column_name_1, column_name_2 
 FROM table_name;
 ```
 #### Conditional Query
