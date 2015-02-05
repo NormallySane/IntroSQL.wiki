@@ -2,15 +2,59 @@
 #### Basic query
 ```sql
 SELECT *
-FROM table;
+FROM table_name;
 ```
-#### Basic query
+#### Conditional Query
 ```sql
 SELECT *
-FROM table;
+FROM table_name
+WHERE condition;
 ```
-
-
+#### Grouping
+```sql
+SELECT *
+FROM table_name
+WHERE condition
+GROUP BY grouped_column_names
+HAVING aggregate_condition;
+```
+#### INNER JOIN
+```sql
+SELECT *
+FROM table_name_1 AS t1 INNER JOIN table_name_2 AS t2 
+  ON t1.column_name = t2.column_name;
+```
+#### OUTER JOIN
+```sql
+SELECT *
+FROM table_name_1 AS t1 LEFT OUTER JOIN table_name_2 AS t2 
+  ON t1.column_name = t2.column_name;
+```
+```sql
+SELECT *
+FROM table_name_1 AS t1 RIGHT OUTER JOIN table_name_2 AS t2 
+  ON t1.column_name = t2.column_name;
+```
+#### OUTER JOIN
+```sql
+SELECT *
+FROM table_name_1 AS t1 LEFT OUTER JOIN table_name_2 AS t2 
+  ON t1.column_name = t2.column_name;
+```
+#### NATURAL JOIN
+```sql
+SELECT *
+FROM table_name_1 NATURAL JOIN table_name_2;
+```
+#### CROSS JOIN
+```sql
+SELECT *
+FROM table_name_1 CROSS JOIN table_name_2;
+```
+```sql
+SELECT *
+FROM table_name_1, table_name_2;
+```
 
 | Operator | Description | Example |
 |----------|-------------|---------|
@@ -35,6 +79,9 @@ FROM table;
 
 4. __BLOB__ The value is a blob of data, stored exactly as it was input.
 
+5. __NUMERIC__ May contain integer or real values. The data is stored as text but converted as necessary.
+
+
 | Data type | Description |
 |-----------|-------------|
 | CHAR(n) | Character string. Fixed length n |
@@ -55,7 +102,7 @@ FROM table;
 | TIME | Stores hour, minute, and second values |
 | TIMESTAMP | Stores year, month, day, hour, minute, and second values |
 
-5. __NUMERIC__ May contain integer or real values. The data is stored as text but converted as necessary.
+
 
 # Creating a Table
 ```sql
