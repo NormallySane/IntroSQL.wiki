@@ -15,17 +15,24 @@ SELECT *
 FROM table_name
 WHERE condition;
 ```
+## Predicates
+| Operator | Description | Example |
+|----------|-------------|---------|
+| = | Equal to | WHERE gender = 'M' |
+| <>, != | Not equal to | WHERE gender <> 'M' |
+| > | Greater than | WHERE num > 5 |
+| < | Less than | WHERE num < 5 |
+| >= | Greater than or equal to | WHERE num >= 5 |
+| <= | Less than or equal to | WHERE num <= 5 |
+| IS NULL | Value is NULL | WHERE num IS NULL |
+| IS NOT NULL | Value is NULL | WHERE num IS NOT NULL |
+| BETWEEN | Between an inclusive range | WHERE num BETWEEN 3 AND 5 |
+| IN | Value is a list of values | WHERE num IN (3, 5, 8) |
+| LIKE | Search for a pattern | WHERE str LIKE 'F%' |
+| EXISTS | Does subquery have any rows | WHERE EXISTS (subquery) |
 #### Grouping & Aggregation
 ```sql
-SELECT *
-FROM table_name
-WHERE condition
-GROUP BY grouped_column_names
-HAVING aggregate_condition;
-```
-#### Grouping
-```sql
-SELECT *
+SELECT grouped_column_names, aggregate_function
 FROM table_name
 WHERE condition
 GROUP BY grouped_column_names
@@ -62,22 +69,78 @@ FROM table_name_1 CROSS JOIN table_name_2;
 SELECT *
 FROM table_name_1, table_name_2;
 ```
+### Set Operations
+#### UNION
+```sql
+SELECT statement
+UNION
+SELECT statement;
+```
+#### INTERSECT
+```sql
+SELECT statement
+INTERSECT
+SELECT statement;
+```
+#### INTERSECT
+```sql
+SELECT statement
+INTERSECT
+SELECT statement;
+```
+#### Difference (EXCEPT)
+```sql
+SELECT statement
+EXCEPT
+SELECT statement;
+```
+### Subqueries
+#### Non-Correlated Subqueries
+```sql
+SELECT *
+FROM table_name AS t
+WHERE t.column_name IN (SELECT statement);
+```
+#### Correlated Subqueries
+```sql
+SELECT column_names, (SELECT statement) 
+FROM table_name;
+```
+Places to put Subqueries:  
 
-| Operator | Description | Example |
-|----------|-------------|---------|
-| = | Equal to | WHERE gender = 'M' |
-| <>, != | Not equal to | WHERE gender <> 'M' |
-| > | Greater than | WHERE num > 5 |
-| < | Less than | WHERE num < 5 |
-| >= | Greater than or equal to | WHERE num >= 5 |
-| <= | Less than or equal to | WHERE num <= 5 |
-| IS NULL | Value is NULL | WHERE num IS NULL |
-| IS NOT NULL | Value is NULL | WHERE num IS NOT NULL |
-| BETWEEN | Between an inclusive range | WHERE num BETWEEN 3 AND 5 |
-| IN | Value is a list of values | WHERE num IN (3, 5, 8) |
-| LIKE | Search for a pattern | WHERE str LIKE 'F%' |
-| EXISTS | Does subquery have any rows | WHERE EXISTS (subquery) |
-
+| Non-Correlated | Correlated |
+|----------------|------------|
+| FROM | SELECT |
+| WHERE | WHERE |
+| HAVING | HAVING |
+#### WITH Clause
+```sql
+WITH subquery_name_1 (column_name_1, column_name_1) AS
+  (SELECT statement)
+  subquery_name_2 (column_name_1, column_name_1) AS
+  (SELECT statement)
+SELECT statement;
+```
+#### CASE Expressions
+```sql
+CASE column_name
+  WHEN condition_1 THEN result_1 
+  WHEN condition_2 THEN result_2
+  ...
+  ELSE result_n
+END
+```
+```sql
+SELECT column_name_1, CASE column_name
+  WHEN condition_1 THEN result_1 
+  WHEN condition_2 THEN result_2
+  ...
+  ELSE result_n
+END, column_name_2
+FROM table_name
+```
+# Datatypes
+For SQLite:  
 1. __INTEGER__ The value is a signed integer.
 
 2. __REAL__ The value is a floating point value, stored as an 8-byte IEEE floating point number.
@@ -88,6 +151,7 @@ FROM table_name_1, table_name_2;
 
 5. __NUMERIC__ May contain integer or real values. The data is stored as text but converted as necessary.
 
+In general for SQL:  
 
 | Data type | Description |
 |-----------|-------------|
@@ -108,22 +172,59 @@ FROM table_name_1, table_name_2;
 | DATE | Stores year, month, and day values |
 | TIME | Stores hour, minute, and second values |
 | TIMESTAMP | Stores year, month, day, hour, minute, and second values |
-
-
-
 # Creating a Table
 ```sql
 CREATE TABLE table_name (
 column_name_1 datatype,
 column_name_2 datatype,
-..
+...
 );
 ```
 #### Creating a Table with Constraints
 ```sql
 CREATE TABLE table_name (
+column_name_1 datatype constraint,
+column_name_2 datatype,
+...
+);
+```
+#### Primary and Foreign Key Constraints
+```sql
+CREATE TABLE table_name_1 (
 column_name_1 datatype,
 column_name_2 datatype,
 ..
+PRIMARY KEY(primary_key_1, primary_key_2, ...)
+FOREIGN KEY(foreign_key_1, foreign_key_2, ...) 
+  REFERENCES table_name_2(column_name_1, column_key_2, ...) 
 );
+```
+# Creating a View
+```sql
+CREATE VIEW view_name
+AS SELECT statement;
+```
+# Deleting a Table
+```sql
+DROP TABLE table_name;
+```
+# Deleting a View
+```sql
+DROP VIEW view_name;
+```
+# Inserting a Row
+```sql
+INSERT INTO table_name(column_name_1, ...)
+VALUES (value_1, ...);
+```
+# Updating a Row
+```sql
+UPDATE table_name
+SET column_name = value_1, ...
+WHERE condition;
+```
+# Deleting a Row
+```sql
+DELETE FROM table_name
+WHERE condition;
 ```
