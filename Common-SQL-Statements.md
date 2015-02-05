@@ -145,7 +145,7 @@ SELECT *
 FROM table_name
 ORDER BY column_name_1;
 ```
-#### Ordering Rows
+#### Limiting Results
 ```sql
 SELECT *
 FROM table_name
