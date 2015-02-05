@@ -3277,14 +3277,14 @@ __LIMIT Clause:__ Restrict the result set to the first n of rows.
 ```sql
 SELECT column1, column2, columnN
 FROM table_name
-LIMIT no_of_rows
+LIMIT no_of_rows;
 ```
 - We can also offset where the restriction begins
 
 ```sql
 SELECT column1, column2, columnN
 FROM table_name
-LIMIT no_of_rows OFFSET row_num
+LIMIT no_of_rows OFFSET row_num;
 ```
 
 # Questions?
