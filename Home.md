@@ -12,19 +12,6 @@ Presented by: Darrell Aucoin (University of Waterloo Stats Club)
 3. Type
     `git clone https://github.com/NormallySane/IntroSQL.git`
 
-#### Using ipython notebook
-
-4. Type `ipython notebook` and open Intro_SQL.ipynb in the web browser that
-appears
-5. Make sure you execute the following python commands (shift + enter with block
-highlighted)
-
-```python
-import pandas as pd   
-import sqlite3 as sql  
-con = sql.connect('stats_club.db')  
-```
-
 #### Using SQLite Browser
 
 1. Open SQLite browser
@@ -32,14 +19,14 @@ con = sql.connect('stats_club.db')
 3. Click on 'Execute SQL' tab
     1. Open SQL file stats_club.sql file in the downloaded directory
     2. Follow along with file, executing statement as topics dictate
-4. Content of the talk is in `Intro_SQL.html` (open in your favorite browser)
+4. Content of the talk is in https://github.com/NormallySane/IntroSQL/wiki (open in your favorite browser)
 
 
 - SQLite browser is a great tool for learning SQLite and SQL in general
 
 # Motivation
 
-__Q:__ Why learn a database lanugage?
+__Q:__ Why learn a database language?
 
 - Data is rarely tidy as they are in many stats courses
 - Most of the time the data we want (outside of assignments) is in a database
