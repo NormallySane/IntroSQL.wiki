@@ -5,12 +5,9 @@ Presented by: Darrell Aucoin (University of Waterloo Stats Club)
 
 #### Get the material  
 
-1. Open terminal
-2. Go to home directory
-    1. Enter the command
-    `cd ~`
-3. Type
-    `git clone https://github.com/NormallySane/IntroSQL.git`
+1. Go to https://github.com/NormallySane/IntroSQL
+2. Download zip file
+3. Unzip downloaded file in preferred directory
 
 #### Using SQLite Browser
 
