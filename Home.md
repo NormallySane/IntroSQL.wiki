@@ -1,29 +1,49 @@
-# Introduction to SQL
-Presented by: Darrell Aucoin (University of Waterloo Stats Club)
+#Intro to SQL
 
-## How to Follow Along
+####Presented by: Darrell Aucoin
+
+#####Stats Club
+
+# How to Follow Along
 
 #### Get the material  
 
-1. Go to https://github.com/NormallySane/IntroSQL
-2. Download zip file
+1. Go to [https://github.com/NormallySane/IntroSQL](https://github.com/NormallySane/IntroSQL)
+2. Download [zip
+file](https://github.com/NormallySane/IntroSQL/archive/master.zip)
+    ![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/IntroSQLGithub.png)
 3. Unzip downloaded file in your preferred directory
 
 #### Using SQLite Browser
 
 1. Open SQLite browser
-2. Open stats_club.db database file in the downloaded directory
+2. Open `stats_club.db` database file in the downloaded directory
 3. Click on 'Execute SQL' tab
-    1. Open SQL file stats_club.sql file in the downloaded directory
+    1. Open SQL file `IntroSQL.sql` file in the downloaded directory
     2. Follow along with file, executing statement as topics dictate
-4. Content of the talk is in https://github.com/NormallySane/IntroSQL/wiki (open in your favorite browser)
+4. Content of the talk is on https://github.com/NormallySane/IntroSQL/wiki (open
+in your favorite browser)
 
 
 - SQLite browser is a great tool for learning SQLite and SQL in general
 
+#### Features of SQLite Browser
+
+- Lets you see the data structure of tables in the database
+
+![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/dataStructure.png)
+
+- Explore the data entered in tables
+
+![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/exploreData.png)
+
+- Execute SQL statements and see results
+
+![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/executeSQL.png)
+
 # Motivation
 
-__Q:__ Why learn a database language?
+__Q:__ Why learn a database lanugage?
 
 - Data is rarely tidy as they are in many stats courses
 - Most of the time the data we want (outside of assignments) is in a database
@@ -90,16 +110,20 @@ __Field, Attribute (Column)__: An individual piece of data stored in a table.
 __Record (Row):__ A tuple of columns describing an entity or action of an
 entity.
 
-__Table:__ A collection of rows. Usually in reference a persistent saved
+__Table:__ A collection of rows. Usually in reference a persistent table saved
 permanently to memory
 
-__Result set:__ A non-persistent table, usually the result of a query.
+<center>
+![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/RelationalDatabase.png)
+</center>
 
-__Subquery:__ A query that returns a table to another query.
+__Result set:__ A non-persistent table, usually the result of a query.
 
 __(Virtual) View:__ A named query saved into memory and performed whenever it is
 named. Some SQL servers have materialized views that permanently save the data
 for faster access.
+
+__Subquery:__ A query that returns a table to another query.
 
 __Primary key:__ A tuple of columns that uniquely define each row in a table.
 
@@ -108,11 +132,9 @@ __Foreign key:__ A tuple of columns identifying a relationship to another table
 ## The E-R Model
 
 The E-R (entity-relationship) Model is an _analysis tool_ for relational
-databases.  
-
-__E__ refers to _entity_: An object  
-
-__R__ refers to _relationship_: As in how objects relate to each other.  
+databases.
+__E__ refers to _entity_: An object
+__R__ refers to _relationship_: As in how objects relate to each other.
 
 Each entity has properties associated with every instance of an object.
 <center>
@@ -144,7 +166,7 @@ many possible instances of object B.
 ## Normalization
 
 __Database Normalization__ is a process in relational databases to minimize
-redundancy. Data can be constructed so that additions, deletions, and
+redundacy. Data can be constructed so that additions, deletions, and
 modifications can be made in just one table.
 
 Data goes through three forms until it is fully utilizied by a  relational
@@ -158,10 +180,10 @@ entity it is describing (dependent on the primary key).
 3. __Third Normalized Form:__ All non-primary key attributes are not determined
 by any other non-primary key attributes.
 
-__Example:__ For each event for Stats Club we have:  
-1. a list of attendees along with some basic information (email, etc.),  
+__Example:__ For each event for Stats Club we have:
+1. a list of attendies along with some basic information (email, ect.),
 2. the event's name, type (social or education), the roles for Stats Club execs
-for the event, time and location of the event, and a budget,  
+for the event, time and location of the event, and a budget,
 3. as well as a list of expenses for the event
 
 A report of the event would look something like:
@@ -190,6 +212,10 @@ table into two tables: Event, and Expenses:
 <center>
 ![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/Event_report_table_1st.png)
 </center>
+
+<center>
+![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/Event_report_table_1st.png)
+</center>
 - This contains all of the information before but is more organized for the
 computers to deal with
 - Still not enough, a mispelling of an event or type could make the database
@@ -204,6 +230,10 @@ __Example:__ To bring the data into 2nd normalized form, we need to break the
 Event table again.
 Let's break the table so we get important description of the events (name, type,
 presenter, organizer, etc.) and a list of members that attended each event.
+
+<center>
+![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/Event_report_table_2nd.png)
+</center>
 
 <center>
 ![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/Event_report_table_2nd.png)
@@ -243,6 +273,12 @@ __Foreign key:__ A tuple of columns identifying a relationship to another table
 ![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/primary_keys.png)
 </center>
 
+### Quiz (5 mins)
+
+Normalize the following table:
+<center>
+![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/quiz1.png)
+</center>
 
 ## Relational Algebra Operations
 
@@ -256,13 +292,27 @@ __Natural Join:__ Tuples from one table is joined to tuples from another table
 based on common attributes (at least one column with the same name and possible
 values is common between them)
 
-Θ__-Join and Equijoin:__ Join tuples from two different tables where some
-binary condition (Θ = {≥, ≤, >, <, =}) between two tables attributes is
-true. When Θ is =, the join is called an equijoin.
-
+Θ__-Join and Equijoin:__ Join tuples from two different tables where some binary
+condition (Θ = {≥, ≤, >, <, =}) between two tables attributes is true. When Θ is
+=, the join is called an equijoin.
+$$\theta=\left\{ \ge,\le,<,>,=\right\}$$
 
 __Set Operations:__ Set theory's unions, set difference, and cartesian product
 of tuples performed on tuples of different tables.
+
+#### Quiz
+
+__Q1:__ What kind of operation is performed on the following table?
+<center>
+![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/quiz2a.png)
+</center>
+
+__Q2:__ What kind of operation is performed on the following table?
+<center>
+![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/quiz2b.png)
+</center>
+
+__Q3:__ What kinds of joins can peform on tables?
 
 
 ## Constraints
@@ -282,8 +332,6 @@ __UNIQUE constraints__ Enforces uniqueness on an field (column).
 
 __NOT NULL constraints__  Enforces a field to always contain a value.
 
-__DROP constraints__ Drops a constraint from a table.
-
 - We can also create indexes for fields making them easily searchable
 
 # SQL Language
@@ -292,6 +340,7 @@ __DROP constraints__ Drops a constraint from a table.
 words
 - SQL statements are processed as a whole (ignoring white space and new lines)
 and ends with a ';'
+
 - We will be used a database based on Stats Club, supplied with fake data:
 <center>
 ![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/StatClubTables.png)
@@ -312,15 +361,6 @@ floating point number.
 
 5. __NUMERIC__ May contain integer or real values. The data is stored as text
 but converted as necessary.
-
-- Any datatype can have NULL values
-
-__NULL__ The value is a NULL value. This is best thought of NULL is as the value
-is unknown.
-
-- if either x or y is NULL:  
-  - x+y returns NULL
-  - x>y returns NULL
 
 ### SQL General Data Types
 
@@ -349,6 +389,12 @@ is unknown.
 
 ### NULL Values
 
+__NULL__ A NULL can be thought of as an unknown value.
+- Any datatype can have NULL values
+- if either x or y is NULL:
+$$x+y\implies\mbox{NULL}$$
+$$x>y\implies\mbox{NULL}$$
+
 SQL uses a three-value logic system: TRUE, FALSE, NULL:
 
 | AND | TRUE | FALSE | NULL |
@@ -373,18 +419,19 @@ __SELECT Statement:__ The SELECT statement returns a table of values (sometimes
 empty) as specified in the statement.
 
 __SELECT Clause:__ The SELECT clause of a SELECT statement specifies the columns
-for the result set.  
-
-```sql
-SELECT col1, col2, ...
-FROM tables;
+for the result set.
 ```
+SELECT col1, col2, ...
+FROM table;
+```  
+
 - We can also specify all columns form a table
 
-```sql
-SELECT *
-FROM tables;
 ```
+SELECT *
+FROM table;
+```
+- If we leave out '`FROM table`' we are effectively taking from an empty table
 
 In SELECT clauses, we can specify more than just columns from a table:
 __Literials:__ Strings, numbers that are repeated for every row
@@ -392,13 +439,218 @@ __Expressions:__ Expressions of columns/literals
 __Functions:__ Built in functions in SQL (ROUND(), etc.)
 __User Defined Functions:__ Functions that a user can create within SQL to run
 
-__Example:__ What are the names, type, times and locations for Stats Club?  
+__Example:__ Let's try something simple: some literials and a calculation of `1
+/ 2`
 
-```sql
+```
+SELECT 1, 2, 'this is a string', 1/2;
+```
+
+<div style="max-height:1000px;max-width:1500px;overflow:auto;">
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>1</th>
+      <th>2</th>
+      <th>'this is a string'</th>
+      <th>1/2</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td> 1</td>
+      <td> 2</td>
+      <td> this is a string</td>
+      <td> 0</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+
+__Q:__ What happened here?
+
+__A:__ Since 1 and 2 are both integers, the expression 1/2 returns an integer.
+To get 0.5, we need to use a real number (a FLOAT).
+
+```
+SELECT 1, 2, 'this is a string', 1/2, 4/2, 5/2, 1/2., 1./2, 1/CAST(2 AS FLOAT);
+```
+
+<div style="max-height:1000px;max-width:1500px;overflow:auto;">
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>1</th>
+      <th>2</th>
+      <th>'this is a string'</th>
+      <th>1/2</th>
+      <th>4/2</th>
+      <th>5/2</th>
+      <th>1/2.</th>
+      <th>1./2</th>
+      <th>1/CAST(2 AS FLOAT)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td> 1</td>
+      <td> 2</td>
+      <td> this is a string</td>
+      <td> 0</td>
+      <td> 2</td>
+      <td> 2</td>
+      <td> 0.5</td>
+      <td> 0.5</td>
+      <td> 0.5</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+
+SQL statements ignore white spaces and new lines, the statement is only
+processed when after it sees ';'
+
+__Example:__ The following two statements produce the same table.
+
+```
+SELECT 1, 2, 'this is a string', 1/2;
+```
+
+
+<div style="max-height:1000px;max-width:1500px;overflow:auto;">
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>1</th>
+      <th>2</th>
+      <th>'this is a string'</th>
+      <th>1/2</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td> 1</td>
+      <td> 2</td>
+      <td> this is a string</td>
+      <td> 0</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+
+```
+SELECT 1,
+2,
+             'this is a string',   1/2;
+```
+
+
+<div style="max-height:1000px;max-width:1500px;overflow:auto;">
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>1</th>
+      <th>2</th>
+      <th>'this is a string'</th>
+      <th>1/2</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td> 1</td>
+      <td> 2</td>
+      <td> this is a string</td>
+      <td> 0</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+
+### SQL Functions
+
+There are many functions in SQLite and each implementation of SQL have different
+functions. Here are some random functions in SQLite:  
+
+
+| Function | Description |  
+|----------|-------------|  
+| __ABS(col)__ | Absolute value of numeric column |
+| __LENGTH(col)__ | Return length of string column |
+| __LOWER(col)__ | Return the string column in lower case |
+| __UPPER(col)__ | Return the string column in upper case |
+| __RANDOM()__ | A pseudo-random integer between -9223372036854775808 and +9223372036854775807 |  
+
+
+```
+SELECT ABS(-8), LENGTH('This is a String'), LOWER('ThIS Is A StRiNg'), RANDOM();
+```
+
+
+<div style="max-height:1000px;max-width:1500px;overflow:auto;">
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>ABS(-8)</th>
+      <th>LENGTH('This is a String')</th>
+      <th>LOWER('ThIS Is A StRiNg')</th>
+      <th>RANDOM()</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td> 8</td>
+      <td> 16</td>
+      <td> this is a string</td>
+      <td> 4203645934739683030</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+
+### Quiz
+
+Calculate the average of 2 random numbers.
+
+
+__Q:__ What is the upper and lower case for the string __'UPPER or lower'__?
+
+
+
+## FROM Clause
+
+__FROM Clause:__ Specifies the table: either a persistant table, or a result
+set: a join of two or more tables or a subquery or some combination of the two.
+```
+SELECT col1, col2, ...
+FROM table;
+```
+
+__Example:__ What are the names, type, times and locations for Stats Club?
+
+```
 SELECT name, type, start_time, end_time, location
 FROM event;
 ```
-
 
 <div style="max-height:1000px;max-width:1500px;overflow:auto;">
 <table border="1" class="dataframe">
@@ -483,36 +735,372 @@ FROM event;
 
 
 
+### Quiz
+
+__Q:__ Who are the execs for Stats Club, and what are their positions, and
+emails?
+- Projection of name, position, and email from the table exec
+
+
+## Aggregate Functions
+
+__Aggregate Functions:__ Takes in the columns of a table and aggregates over the
+entries.
+
+| Function | Return value |
+|----------|--------------|
+| AVG(column) | Average of non-null values |
+| COUNT(column) | Count of non-null values |
+| MAX(column) | Maximum of values |
+| MIN(column) | Minimum of values |
+| SUM(column) | Sum of values |
+| GROUP_CONCAT(column) | Concatenation of column strings |
+
+- There are more aggregate functions for other implementations of SQL
+
+```
+SELECT COUNT( 12 ), COUNT('ssdf'), COUNT(NULL), SUM(23), SUM(0), SUM(NULL),
+  AVG(0), AVG(NULL);
+```
+
+
+<div style="max-height:1000px;max-width:1500px;overflow:auto;">
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>COUNT( 12 )</th>
+      <th>COUNT('ssdf')</th>
+      <th>COUNT(NULL)</th>
+      <th>SUM(23)</th>
+      <th>SUM(0)</th>
+      <th>SUM(NULL)</th>
+      <th>AVG(0)</th>
+      <th>AVG(NULL)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td> 1</td>
+      <td> 1</td>
+      <td> 0</td>
+      <td> 23</td>
+      <td> 0</td>
+      <td> None</td>
+      <td> 0</td>
+      <td> None</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+
+Lets work with some aggregate functions with the table below:
+
+
+<div style="max-height:1000px;max-width:1500px;overflow:auto;">
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>number</th>
+      <th>floating</th>
+      <th>string</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>    1</td>
+      <td> 23.23</td>
+      <td>         this</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td> 3232</td>
+      <td>-21.23</td>
+      <td>           is</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>   11</td>
+      <td> -2.00</td>
+      <td>            a</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>  -23</td>
+      <td> 54.00</td>
+      <td>       string</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>    2</td>
+      <td>   NaN</td>
+      <td> concatenated</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+
+```
+SELECT COUNT(*), COUNT(string), COUNT(floating), AVG(number), SUM(number),
+GROUP_CONCAT(string, ' ')
+FROM example;
+```
+
+
+<div style="max-height:1000px;max-width:1500px;overflow:auto;">
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>COUNT(*)</th>
+      <th>COUNT(string)</th>
+      <th>COUNT(floating)</th>
+      <th>AVG(number)</th>
+      <th>SUM(number)</th>
+      <th>GROUP_CONCAT(string, ' ')</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td> 5</td>
+      <td> 5</td>
+      <td> 4</td>
+      <td> 644.6</td>
+      <td> 3223</td>
+      <td> this is a string concatenated</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+
 ### DISTINCT Prefix
 
-In the SELECT clause we can specify to return only distinct tuples of columns  
-
-```sql
-SELECT DISTINCT col1, col2, ...
-FROM tables;
+In the SELECT clause we can specify to return only distinct tuples of columns
 ```
+SELECT DISTINCT col1, col2, ...
+FROM table;
+```
+- We can also use DISTINCT within aggregate functions making them only aggregate
+over distinct entries
+```
+SELECT aggregate_function(DISTINCT column_name)
+FROM table;
+```
+
+__Example:__ What events have members attended?
+- What are the distinct events where at least one member attended?
+
+```
+SELECT DISTINCT event
+FROM attendance;
+```
+
+<div style="max-height:1000px;max-width:1500px;overflow:auto;">
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>event</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>    Intro to SQL</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>             BOT</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>             EOT</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td> Intro to Hadoop</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>  Intro to SQL 2</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>       Prof Talk</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>     Prof Talk 2</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+
+### Quiz
+
+__Q:__ What are the __distinct__ majors of Stats Club members?
+
+```
+SELECT DISTINCT major
+FROM member;
+```
+
+
+<div style="max-height:1000px;max-width:1500px;overflow:auto;">
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>major</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>        Stats</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>    Pure Math</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>           CS</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td> Applied Math</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>      Act Sci</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>        C &amp; O</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>         Econ</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+
+__Q:__ How many __distinct__ majors of Stats Club members are there?
+
+- DISTINCT can be within aggregate functions
+
+```
+SELECT COUNT(DISTINCT major)
+FROM member;
+```
+
+
+<div style="max-height:1000px;max-width:1500px;overflow:auto;">
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>COUNT(DISTINCT major)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td> 7</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
 
 ### Alias
 
 #### Column Alias
 
 To increase the readability of SQL as well as the result set, we can give
-columns new names:  
-
-```sql
-SELECT col AS new_name
-FROM tables;
+columns new names:
 ```
+SELECT col AS new_name
+FROM table;
+```
+- Column aliases make the final table more readiable and workiable for
+subqueries
 
 #### Table Alias
 
-We can also give tables new names as well:  
-
-```sql
-SELECT t1.col1, t2.col2, ...
-FROM table1 AS t1, table2 AS t2;
+We can also give tables new names as well:
 ```
-- Very useful when tables have common names but different meanings
+SELECT table_alias_1.col_name, table_alias_2.col_name, ...
+FROM table_1 AS table_alias_1, table_2 AS table_alias_2;
+```
+- Very useful when tables have common column names
+
+__Note:__ We can reference what table a column is coming from by a '.'
+```python
+table_name.column_name
+```
+
+__Example:__ If we give column aliases for the previous table, we make the
+result more interpretiable:
+```
+SELECT COUNT(*) AS num_rows, COUNT(string) AS num_strings,
+  COUNT(floating) AS num_float, AVG(number) AS avg_integer,
+  SUM(number) AS sum_int, GROUP_CONCAT(string, ' ') AS cat_string
+FROM example;
+```
+
+<div style="max-height:1000px;max-width:1500px;overflow:auto;">
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>num_rows</th>
+      <th>num_strings</th>
+      <th>num_float</th>
+      <th>avg_integer</th>
+      <th>sum_int</th>
+      <th>cat_string</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td> 5</td>
+      <td> 5</td>
+      <td> 4</td>
+      <td> 644.6</td>
+      <td> 3223</td>
+      <td> this is a string concatenated</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+
+### Quiz
+
+Perform a query using a table alias, and use this table alias when referencing
+the column i.e. `table_alias.column_name`
+- This will be really important for bigger, more complicated queries
+
 
 
 ## Selection (WHERE Clause)
@@ -520,15 +1108,15 @@ FROM table1 AS t1, table2 AS t2;
 __WHERE__ clauses filters the result set, removing rows where the condition
 returns either FALSE or NULL.
 
-```sql
+```
 SELECT col1, col2, ...
-FROM tables
+FROM table
 WHERE condition;
 ```
 
 __Example:__ What Stats Club events are social?
 
-```sql
+```
 SELECT name, type, start_time, end_time, location
 FROM event
 WHERE type = 'social';
@@ -580,28 +1168,26 @@ WHERE type = 'social';
 | >= | Greater than or equal to | WHERE num >= 5 |
 | <= | Less than or equal to | WHERE num <= 5 |
 | IS NULL | Value is NULL | WHERE num IS NULL |
-| IS NOT NULL | Value is NULL | WHERE num IS NOT NULL |
-| BETWEEN | Between an inclusive range | WHERE num BETWEEN 3 AND 5 |
-| IN | Value is a list of values | WHERE num IN (3, 5, 8) |
-| LIKE | Search for a pattern | WHERE str LIKE 'F%' |
-| EXISTS | Does subquery have any rows | WHERE EXISTS (subquery) |
+| IS NOT NULL | Value is not NULL | WHERE num IS NOT NULL |
+| BETWEEN | Between a range | WHERE num BETWEEN 3 AND 5 |
+| IN | In a list of values | WHERE num IN (3, 5, 8) |
+| LIKE | Pattern Search | WHERE str LIKE 'F%' |
+| EXISTS | Subquery have any rows? | WHERE EXISTS (subquery) |
 
 #### LIKE Predicate
 
 LIKE predicates
 
-__'\_'__ means a character of any type  
-
-__'%'__ means between 0 or more characters of any type
+'\_' means a character of any type
+'%' means between 0 or more characters of any type
 
 __Example:__ What Stats Club members has a name begining with F?
 
-```sql
+```
 SELECT *
 FROM member
 WHERE name LIKE 'F%';
 ```
-
 
 <div style="max-height:1000px;max-width:1500px;overflow:auto;">
 <table border="1" class="dataframe">
@@ -648,11 +1234,119 @@ WHERE name LIKE 'F%';
 
 A group of filter conditions can be linked together with AND or OR operators.
 
-```sql
+```
 SELECT col1, col2, ...
-FROM tables
+FROM table
 WHERE (condition1 AND condition2 ) OR condition3;
 ```
+
+__Example:__ What Stats Club members has a name with it's second letter as A or
+ends in B?
+
+```
+SELECT name
+FROM member
+WHERE name LIKE '_a%' OR  name LIKE '%b';
+```
+
+<div style="max-height:1000px;max-width:1500px;overflow:auto;">
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>name</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>      Darrell Aucoin</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>    James M. Eddings</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>       James A. Foxt</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>     Daniel J. Moore</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>    Nancy P. Jackson</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>    Ralph L. Waldrop</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td> Tameika M. McMaster</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>    Janelle T. Smith</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>          Ruben Lamb</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>   Patrick Robertson</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+
+### Quiz
+
+__Q:__ What events for Stats Club are introductory talks?
+- Introductory talk names start with 'Intro'
+
+__Q:__ What Stats Club members have their first name starting with a letter
+__BETWEEN__ A and G?
+
+
+
+# Questions?
+### Topics Covered in Next Presentation
+1. Aggregation (GROUP BY)
+2. Joining tables
+3. Subqueries
+4. CASE expressions
+5. Set Operations
+6. WITH Clause (Increases Readiablity)
+7. ORDER BY Clause
+8. LIMIT Clause
+
+## Further Practice Questions?
+
+### Quiz
+
+__Q:__ What events have dates specified?
+
+
+__Q:__ What events don't have dates specified?
+
+
+__Q:__ What Stats Club members are in Stats, Act Sci, or CS?
+- Recall the `IN` predicate operator
+
+__Q:__ What are the Stats Club exec positions?
+- Avoid duplication of positions
+
+__Q:__ How many different Stats Club exec positions are there?
+- Note that we can use DISTINCT within aggregate functions
+
+
+
+# Start of Second Presentation
 
 ## GROUP BY Clause
 
@@ -664,13 +1358,18 @@ column(s) and aggregate functions on them.
 ![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/Group By.png)
 </center>
 
-```sql
+```
 SELECT col1, col2, ..., aggregate_function
-FROM tables
+FROM table
 GROUP BY col1, col2, ...;
 ```
 
 ### Aggregate Functions
+
+Recall:
+__Aggregate Functions:__ Takes in the columns of a table and aggregates over the
+entries.
+- If we use a GROUP BY clause, the aggregation will be over those groups
 
 | Function | Return value |
 |----------|--------------|
@@ -685,7 +1384,7 @@ GROUP BY col1, col2, ...;
 
 __Example:__ What are the number of each type of event for Stats Club?
 
-```sql
+```
 SELECT type, COUNT(*) AS num_events
 FROM event
 GROUP BY type;
@@ -728,12 +1427,13 @@ You can have a WHERE and HAVING clause in the same statement.
 __Example:__ How many Stats Club members are in each major where the major has
 at least 2 members?
 
-```sql
+```
 SELECT faculty, major, COUNT(*)
 FROM member
 GROUP BY faculty, major
 HAVING COUNT(*) >= 2;
 ```
+
 
 
 <div style="max-height:1000px;max-width:1500px;overflow:auto;">
@@ -796,11 +1496,108 @@ applied to each level of the GROUP BY hierachy.
 - The ROLLUP operator is __NOT__ implemented in SQLite
 - Useful for making reports with totals and subtotals
 
-```sql
+```
 SELECT col1, col2, ..., aggregate_function
-FROM tables
+FROM table
 GROUP BY col1, col2, ... WITH ROLLUP;
 ```
+
+__Example:__ What are the number of Stats Club members in each faculty and
+major, including subtotals?
+
+```
+SELECT faculty, major, COUNT(*) AS num_members
+FROM member
+GROUP BY faculty, major WITH ROLLUP;
+```
+
+
+<div style="max-height:1000px;max-width:1500px;overflow:auto;">
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>faculty</th>
+      <th>major</th>
+      <th>num_members</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>  Art</td>
+      <td>         Econ</td>
+      <td>  1</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>  Art</td>
+      <td>         None</td>
+      <td>  1</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td> Math</td>
+      <td>      Act Sci</td>
+      <td> 10</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td> Math</td>
+      <td> Applied Math</td>
+      <td>  2</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td> Math</td>
+      <td>        C &amp; O</td>
+      <td>  2</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td> Math</td>
+      <td>           CS</td>
+      <td>  3</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td> Math</td>
+      <td>    Pure Math</td>
+      <td>  2</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td> Math</td>
+      <td>        Stats</td>
+      <td> 14</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td> Math</td>
+      <td>         None</td>
+      <td> 33</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td> None</td>
+      <td>         None</td>
+      <td> 34</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+
+Note that for Art and Math in faculty there is a row which has a NULL value.
+This is a total for those groups.
+
+There is also one row with NULL values for faculty and major, this is the grand
+total of all members.
+
+### Quiz
+
+__Q:__ What is the attendance for each Stats Club event?
 
 
 ## Joins
@@ -828,29 +1625,28 @@ joined along that column.
 
 ### CROSS JOIN
 
-__CROSS JOIN__ is the cartesian product of two tables  
-
-```sql
+__CROSS JOIN__ is the cartesian product of two tables
+```
 SELECT col1, col2, ...
-FROM table1 CROSS JOIN table2
+FROM table1 CROSS JOIN table2;
 ```
 - if table1 has n rows and table2 has m rows, then the result set has n * m rows
 
-We can also get a CROSS JOIN by listing the tables seperated by a ','  
-
-```sql
+We can also get a CROSS JOIN by listing the tables seperated by a ','
+```
 SELECT col1, col2, ...
-FROM table1, table2
+FROM table1, table2;
 ```
 
 __Example:__ Suppose we are creating a games tourtament between Stats Club
 members where every member play every other member once. How can we create such
 a table?
 
-```sql
+```
 SELECT m1.name AS Player_1, m2.name  AS Player_2
 FROM member AS m1 CROSS JOIN member AS m2;
 ```
+
 
 
 <div style="max-height:1000px;max-width:1500px;overflow:auto;">
@@ -1176,9 +1972,8 @@ FROM member AS m1 CROSS JOIN member AS m2;
 
 
 However we have have players playing themselves, and rounds with  the same
-players in opposite roles. We just need to filter these out.  
-
-```sql
+players in opposite roles. We just need to filter these out.
+```
 SELECT m1.name AS Player_1, m2.name  AS Player_2
 FROM member AS m1 CROSS JOIN member AS m2
 WHERE m1.name > m2.name;
@@ -1510,9 +2305,8 @@ WHERE m1.name > m2.name;
 ### INNER JOIN
 
 __INNER JOIN__ Joins two tables where the join condition returns true. Discarded
-when returning false or NULL.  
-
-```sql
+when returning false or NULL.
+```
 SELECT col1, col2, ...
 FROM table1 INNER JOIN table2 ON condition;
 ```
@@ -1531,19 +2325,19 @@ and type
 implementations will product an intermediate cross product of tables (making the
 query slower)
 
-__Example:__ How many events does each member attend? (Including what department
-they are from)
+__Example:__ How many events does each member attend?
 
 - Note that this query does not include members who attended no events
     - Query is ordered by events_attended to show a comparison with a latter
 query
 
-```sql
-SELECT at.name, at.faculty, at.major, COUNT(a.event) AS events_attended
-FROM (member AS m inner JOIN attendance AS a ON m.quest_id = a.member) AS at
-GROUP BY at.quest_id, at.name, at.faculty, at.major
+```
+SELECT m.name, COUNT(a.event) AS events_attended
+FROM member AS m INNER JOIN attendance AS a ON m.quest_id = a.member
+GROUP BY m.name
 ORDER BY events_attended;
 ```
+
 
 
 <div style="max-height:1000px;max-width:1500px;overflow:auto;">
@@ -1551,9 +2345,7 @@ ORDER BY events_attended;
   <thead>
     <tr style="text-align: right;">
       <th></th>
-      <th>at.name</th>
-      <th>at.faculty</th>
-      <th>at.major</th>
+      <th>name</th>
       <th>events_attended</th>
     </tr>
   </thead>
@@ -1561,225 +2353,161 @@ ORDER BY events_attended;
     <tr>
       <th>0 </th>
       <td>       John J. Oquendo</td>
-      <td> Math</td>
-      <td> Applied Math</td>
       <td> 1</td>
     </tr>
     <tr>
       <th>1 </th>
       <td>      James M. Eddings</td>
-      <td> Math</td>
-      <td>           CS</td>
       <td> 2</td>
     </tr>
     <tr>
       <th>2 </th>
       <td>   Melissa R. Anderson</td>
-      <td> Math</td>
-      <td>      Act Sci</td>
       <td> 2</td>
     </tr>
     <tr>
       <th>3 </th>
       <td>      Melvin O. Martin</td>
-      <td> Math</td>
-      <td>        C &amp; O</td>
       <td> 2</td>
     </tr>
     <tr>
       <th>4 </th>
       <td>      Mina W. Lawrence</td>
-      <td> Math</td>
-      <td>        Stats</td>
       <td> 2</td>
     </tr>
     <tr>
       <th>5 </th>
       <td>     Ann W. McLaughlin</td>
-      <td> Math</td>
-      <td>        Stats</td>
       <td> 3</td>
     </tr>
     <tr>
       <th>6 </th>
       <td>     Bobbie D. Mathews</td>
-      <td> Math</td>
-      <td>      Act Sci</td>
       <td> 3</td>
     </tr>
     <tr>
       <th>7 </th>
       <td>      Janelle T. Smith</td>
-      <td> Math</td>
-      <td> Applied Math</td>
       <td> 3</td>
     </tr>
     <tr>
       <th>8 </th>
       <td>  Mildred F. Hottinger</td>
-      <td>  Art</td>
-      <td>         Econ</td>
       <td> 3</td>
     </tr>
     <tr>
       <th>9 </th>
       <td> Phillip C. Mascarenas</td>
-      <td> Math</td>
-      <td>      Act Sci</td>
       <td> 3</td>
     </tr>
     <tr>
       <th>10</th>
       <td>          Ryan T. Luby</td>
-      <td> Math</td>
-      <td>        Stats</td>
       <td> 3</td>
     </tr>
     <tr>
       <th>11</th>
       <td>      Vivian R. Donley</td>
-      <td> Math</td>
-      <td>        Stats</td>
       <td> 3</td>
     </tr>
     <tr>
       <th>12</th>
       <td>      Arnold J. Fuller</td>
-      <td> Math</td>
-      <td>           CS</td>
       <td> 4</td>
     </tr>
     <tr>
       <th>13</th>
       <td>    Austin K. Gilliard</td>
-      <td> Math</td>
-      <td>      Act Sci</td>
       <td> 4</td>
     </tr>
     <tr>
       <th>14</th>
       <td>        Jeff M. Wright</td>
-      <td> Math</td>
-      <td>        Stats</td>
       <td> 4</td>
     </tr>
     <tr>
       <th>15</th>
       <td>     Kelly S. Ferguson</td>
-      <td> Math</td>
-      <td>        Stats</td>
       <td> 4</td>
     </tr>
     <tr>
       <th>16</th>
       <td>      Nancy P. Jackson</td>
-      <td> Math</td>
-      <td>        Stats</td>
       <td> 4</td>
     </tr>
     <tr>
       <th>17</th>
       <td>      Ralph L. Waldrop</td>
-      <td> Math</td>
-      <td>      Act Sci</td>
       <td> 4</td>
     </tr>
     <tr>
       <th>18</th>
       <td>            Ruben Lamb</td>
-      <td> Math</td>
-      <td>      Act Sci</td>
       <td> 4</td>
     </tr>
     <tr>
       <th>19</th>
       <td>       Billy L. Hunter</td>
-      <td> Math</td>
-      <td>           CS</td>
       <td> 5</td>
     </tr>
     <tr>
       <th>20</th>
       <td>   Deborah D. Helfrich</td>
-      <td> Math</td>
-      <td>      Act Sci</td>
       <td> 5</td>
     </tr>
     <tr>
       <th>21</th>
       <td>         Dominick Byrd</td>
-      <td> Math</td>
-      <td>    Pure Math</td>
       <td> 5</td>
     </tr>
     <tr>
       <th>22</th>
       <td>     Frances A. Miller</td>
-      <td> Math</td>
-      <td>        Stats</td>
       <td> 5</td>
     </tr>
     <tr>
       <th>23</th>
       <td>         Fred E. Finch</td>
-      <td> Math</td>
-      <td>    Pure Math</td>
       <td> 5</td>
     </tr>
     <tr>
       <th>24</th>
       <td>        Joseph L. Wood</td>
-      <td> Math</td>
-      <td>        C &amp; O</td>
       <td> 5</td>
     </tr>
     <tr>
       <th>25</th>
       <td>     Judith B. Gibbons</td>
-      <td> Math</td>
-      <td>      Act Sci</td>
       <td> 5</td>
     </tr>
     <tr>
       <th>26</th>
       <td>    Robert B. Williams</td>
-      <td> Math</td>
-      <td>        Stats</td>
       <td> 5</td>
     </tr>
     <tr>
       <th>27</th>
       <td> Stephanie R. Matthews</td>
-      <td> Math</td>
-      <td>      Act Sci</td>
       <td> 5</td>
     </tr>
     <tr>
       <th>28</th>
       <td>   Tameika M. McMaster</td>
-      <td> Math</td>
-      <td>        Stats</td>
       <td> 5</td>
     </tr>
     <tr>
       <th>29</th>
       <td>         Elaine S. Ott</td>
-      <td> Math</td>
-      <td>        Stats</td>
       <td> 6</td>
     </tr>
     <tr>
       <th>30</th>
       <td>       Daniel J. Moore</td>
-      <td> Math</td>
-      <td>        Stats</td>
       <td> 7</td>
     </tr>
     <tr>
       <th>31</th>
       <td>     Patrick Robertson</td>
-      <td> Math</td>
-      <td>        Stats</td>
       <td> 7</td>
     </tr>
   </tbody>
@@ -1807,25 +2535,24 @@ mentioned.
 
 - Only LEFT OUTER JOIN is implemented in SQLite
 
-__Example:__ What are the names, their faculty and major of Stat Club members
-and how many events they attended?
+__Example:__ What are the names of Stat Club members and how many events they
+attended?
 
-```sql
-SELECT at.name, at.faculty, at.major, COUNT(a.event) AS events_attended
-FROM (member AS m LEFT OUTER JOIN attendance AS a ON m.quest_id = a.member) AS
-at
-GROUP BY at.quest_id, at.name, at.faculty, at.major
+```
+SELECT m.name, COUNT(a.event) AS events_attended
+FROM member AS m LEFT OUTER JOIN attendance AS a ON m.quest_id = a.member
+GROUP BY m.name
 ORDER BY events_attended;
 ```
+
+
 
 <div style="max-height:1000px;max-width:1500px;overflow:auto;">
 <table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
       <th></th>
-      <th>at.name</th>
-      <th>at.faculty</th>
-      <th>at.major</th>
+      <th>name</th>
       <th>events_attended</th>
     </tr>
   </thead>
@@ -1833,239 +2560,171 @@ ORDER BY events_attended;
     <tr>
       <th>0 </th>
       <td>        Darrell Aucoin</td>
-      <td> Math</td>
-      <td>        Stats</td>
       <td> 0</td>
     </tr>
     <tr>
       <th>1 </th>
       <td>         James A. Foxt</td>
-      <td> Math</td>
-      <td>      Act Sci</td>
       <td> 0</td>
     </tr>
     <tr>
       <th>2 </th>
       <td>       John J. Oquendo</td>
-      <td> Math</td>
-      <td> Applied Math</td>
       <td> 1</td>
     </tr>
     <tr>
       <th>3 </th>
       <td>      James M. Eddings</td>
-      <td> Math</td>
-      <td>           CS</td>
       <td> 2</td>
     </tr>
     <tr>
       <th>4 </th>
       <td>   Melissa R. Anderson</td>
-      <td> Math</td>
-      <td>      Act Sci</td>
       <td> 2</td>
     </tr>
     <tr>
       <th>5 </th>
       <td>      Melvin O. Martin</td>
-      <td> Math</td>
-      <td>        C &amp; O</td>
       <td> 2</td>
     </tr>
     <tr>
       <th>6 </th>
       <td>      Mina W. Lawrence</td>
-      <td> Math</td>
-      <td>        Stats</td>
       <td> 2</td>
     </tr>
     <tr>
       <th>7 </th>
       <td>     Ann W. McLaughlin</td>
-      <td> Math</td>
-      <td>        Stats</td>
       <td> 3</td>
     </tr>
     <tr>
       <th>8 </th>
       <td>     Bobbie D. Mathews</td>
-      <td> Math</td>
-      <td>      Act Sci</td>
       <td> 3</td>
     </tr>
     <tr>
       <th>9 </th>
       <td>      Janelle T. Smith</td>
-      <td> Math</td>
-      <td> Applied Math</td>
       <td> 3</td>
     </tr>
     <tr>
       <th>10</th>
       <td>  Mildred F. Hottinger</td>
-      <td>  Art</td>
-      <td>         Econ</td>
       <td> 3</td>
     </tr>
     <tr>
       <th>11</th>
       <td> Phillip C. Mascarenas</td>
-      <td> Math</td>
-      <td>      Act Sci</td>
       <td> 3</td>
     </tr>
     <tr>
       <th>12</th>
       <td>          Ryan T. Luby</td>
-      <td> Math</td>
-      <td>        Stats</td>
       <td> 3</td>
     </tr>
     <tr>
       <th>13</th>
       <td>      Vivian R. Donley</td>
-      <td> Math</td>
-      <td>        Stats</td>
       <td> 3</td>
     </tr>
     <tr>
       <th>14</th>
       <td>      Arnold J. Fuller</td>
-      <td> Math</td>
-      <td>           CS</td>
       <td> 4</td>
     </tr>
     <tr>
       <th>15</th>
       <td>    Austin K. Gilliard</td>
-      <td> Math</td>
-      <td>      Act Sci</td>
       <td> 4</td>
     </tr>
     <tr>
       <th>16</th>
       <td>        Jeff M. Wright</td>
-      <td> Math</td>
-      <td>        Stats</td>
       <td> 4</td>
     </tr>
     <tr>
       <th>17</th>
       <td>     Kelly S. Ferguson</td>
-      <td> Math</td>
-      <td>        Stats</td>
       <td> 4</td>
     </tr>
     <tr>
       <th>18</th>
       <td>      Nancy P. Jackson</td>
-      <td> Math</td>
-      <td>        Stats</td>
       <td> 4</td>
     </tr>
     <tr>
       <th>19</th>
       <td>      Ralph L. Waldrop</td>
-      <td> Math</td>
-      <td>      Act Sci</td>
       <td> 4</td>
     </tr>
     <tr>
       <th>20</th>
       <td>            Ruben Lamb</td>
-      <td> Math</td>
-      <td>      Act Sci</td>
       <td> 4</td>
     </tr>
     <tr>
       <th>21</th>
       <td>       Billy L. Hunter</td>
-      <td> Math</td>
-      <td>           CS</td>
       <td> 5</td>
     </tr>
     <tr>
       <th>22</th>
       <td>   Deborah D. Helfrich</td>
-      <td> Math</td>
-      <td>      Act Sci</td>
       <td> 5</td>
     </tr>
     <tr>
       <th>23</th>
       <td>         Dominick Byrd</td>
-      <td> Math</td>
-      <td>    Pure Math</td>
       <td> 5</td>
     </tr>
     <tr>
       <th>24</th>
       <td>     Frances A. Miller</td>
-      <td> Math</td>
-      <td>        Stats</td>
       <td> 5</td>
     </tr>
     <tr>
       <th>25</th>
       <td>         Fred E. Finch</td>
-      <td> Math</td>
-      <td>    Pure Math</td>
       <td> 5</td>
     </tr>
     <tr>
       <th>26</th>
       <td>        Joseph L. Wood</td>
-      <td> Math</td>
-      <td>        C &amp; O</td>
       <td> 5</td>
     </tr>
     <tr>
       <th>27</th>
       <td>     Judith B. Gibbons</td>
-      <td> Math</td>
-      <td>      Act Sci</td>
       <td> 5</td>
     </tr>
     <tr>
       <th>28</th>
       <td>    Robert B. Williams</td>
-      <td> Math</td>
-      <td>        Stats</td>
       <td> 5</td>
     </tr>
     <tr>
       <th>29</th>
       <td> Stephanie R. Matthews</td>
-      <td> Math</td>
-      <td>      Act Sci</td>
       <td> 5</td>
     </tr>
     <tr>
       <th>30</th>
       <td>   Tameika M. McMaster</td>
-      <td> Math</td>
-      <td>        Stats</td>
       <td> 5</td>
     </tr>
     <tr>
       <th>31</th>
       <td>         Elaine S. Ott</td>
-      <td> Math</td>
-      <td>        Stats</td>
       <td> 6</td>
     </tr>
     <tr>
       <th>32</th>
       <td>       Daniel J. Moore</td>
-      <td> Math</td>
-      <td>        Stats</td>
       <td> 7</td>
     </tr>
     <tr>
       <th>33</th>
       <td>     Patrick Robertson</td>
-      <td> Math</td>
-      <td>        Stats</td>
       <td> 7</td>
     </tr>
   </tbody>
@@ -2082,10 +2741,11 @@ tables.
 
 __Example:__ What are the position and duties of each Stats Club exec?
 
-```sql
+```
 SELECT  e.name, e.position, ep.duties
 FROM exec AS e NATURAL JOIN exec_position AS ep;
 ```
+
 
 
 <div style="max-height:1000px;max-width:1500px;overflow:auto;">
@@ -2248,6 +2908,205 @@ FROM exec AS e NATURAL JOIN exec_position AS ep;
 </div>
 
 
+
+### Quiz
+
+__Q:__ What are the email addresses and phone numbers of stats club execs who
+are in change or organizing at least one event?
+<center>
+![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/StatClubTables2.png)
+</center>
+
+
+## Subqueries
+
+Subqueries are queries contained in queries. These subqueries are contained in
+'(', ')'
+
+There are two types of subqueries:
+
+1. __Non-Correlated Subqueries:__ Can be run independently of the larger query.
+
+2. __Correlated Subqueries:__ Must be run concurrently with the outer query.
+They are dependent on the outer query.
+
+### Non-Correlated Subqueries
+
+__Non-Correlated Subquery:__ Any valid query within query that if executed by
+itself will produce a result (including empty set). These are enclosed in '(',
+')' in __FROM__, __WHERE__, or __HAVING__ clauses.
+
+__Example:__ What Stats Club execs are in charge of making posters?
+
+```
+SELECT e.name, e.position
+FROM exec AS e
+WHERE e.questid IN (SELECT poster FROM event);
+```
+
+
+<div style="max-height:1000px;max-width:1500px;overflow:auto;">
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>name</th>
+      <th>position</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>     Dominick Byrd</td>
+      <td> Events</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>    Gilberto Cross</td>
+      <td> Events</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td> Judith B. Gibbons</td>
+      <td> Events</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td> Patrick Robertson</td>
+      <td> Events</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+
+### Correlated Subqueries
+
+__Correlated  Subquery__ makes references to it's containing query, executing it
+for every candidate row referenced.
+- Correlated subqueries can appear in the __SELECT__, __WHERE__, or __HAVING__
+clauses.
+
+__Example:__ What majors are the current Stats Club execs enrolled in?
+- The member table has the information on majors but exec has the information on
+execs
+
+```
+SELECT name, position,
+(SELECT faculty FROM member AS m WHERE m.quest_id = e.questid) AS faulty,
+(SELECT major FROM member AS m WHERE m.quest_id = e.questid) AS major
+FROM exec AS e;
+```
+
+
+
+<div style="max-height:1000px;max-width:1500px;overflow:auto;">
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>name</th>
+      <th>position</th>
+      <th>faulty</th>
+      <th>major</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>    Darrell Aucoin</td>
+      <td>     President</td>
+      <td> Math</td>
+      <td>     Stats</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td> Judith B. Gibbons</td>
+      <td>        Events</td>
+      <td> Math</td>
+      <td>   Act Sci</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>         Lamar Roy</td>
+      <td>       Finance</td>
+      <td> None</td>
+      <td>      None</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>    Gilberto Cross</td>
+      <td>        Events</td>
+      <td> None</td>
+      <td>      None</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>        Melba Lane</td>
+      <td>     President</td>
+      <td> None</td>
+      <td>      None</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>        Ruben Lamb</td>
+      <td>    Technology</td>
+      <td> Math</td>
+      <td>   Act Sci</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>      Hannah Mason</td>
+      <td> SeniorAdvisor</td>
+      <td> None</td>
+      <td>      None</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td> Patrick Robertson</td>
+      <td>        Events</td>
+      <td> Math</td>
+      <td>     Stats</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>     Dominick Byrd</td>
+      <td>        Events</td>
+      <td> Math</td>
+      <td> Pure Math</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+
+### Correlated vs Non-Correlated
+
+1. Correlated subquery is __dependent__ on outer query, non-correlated is
+__independent__.
+
+2. Correlated subquery is executed __concurrently__ with outer query, non-
+correlated is executed before.
+
+3. In general, for speed of execution:
+$$\mbox{Correlated subquery}\prec\mbox{Non-Correlated
+subquery}\prec\mbox{Joins}$$
+
+
+### Quiz
+
+__Q:__ Where can a Non-Correlated subquery can be placed?
+
+__A:__ in the __FROM__, __WHERE__, and __HAVING__ clauses
+
+__Q:__ Where can a Non-Correlated subquery can be placed?
+
+__A:__ in the __SELECT__, __WHERE__, and __HAVING__ clauses
+
+#Put in more questions
+
 ## Set Operations
 
 Set operations create a combination of rows from 2 tables into one result set.
@@ -2266,9 +3125,8 @@ are not in common with B.
 ### UNION
 
 __UNION operator:__ Addition of one result set to another result set with the
-same number of attributes and types.  
-
-```sql
+same number of attributes and types.
+```
 SELECT ... FROM ...
 UNION [ALL]
 SELECT ... FROM ...
@@ -2279,9 +3137,9 @@ both result sets.
 __Example:__ Suppose are you need to contact everyone involved in Stats Club:
 members and execs.
 What are the names, email addresses, and phone numbers (if you have them) of all
-Stats Club members and execs?  
+Stats Club members and execs?
 
-```sql
+```
 SELECT name, email, NULL AS phone
 FROM member
 UNION
@@ -2568,24 +3426,23 @@ FROM exec;
 ### Intersection (INTERSECT Operator)
 
 __INTERSECT operator:__ Returns only tuples that are in common between two
-result sets. Result sets must be equal in number and type of attributes.  
-
-```sql
+result sets. Result sets must be equal in number and type of attributes.
+```
 SELECT ... FROM ...
 INTERSECT
-SELECT ... FROM ...
+SELECT ... FROM ...;
 ```
 
-__Example:__ What Stats Club execs have also signed up as Stats Club members?  
+__Example:__ What Stats Club execs have also signed up as Stats Club members?
 
-
-```sql
+```
 SELECT name, quest_id
 FROM member
 INTERSECT
 SELECT name, questid
 FROM exec;
 ```
+
 
 
 <div style="max-height:1000px;max-width:1500px;overflow:auto;">
@@ -2632,9 +3489,8 @@ FROM exec;
 ### Difference (EXCEPT Operator)
 
 __EXCEPT operator:__ Returns the first result set minus anything it has in
-common with the second result set.  
-
-```sql
+common with the second result set.
+```
 SELECT ... FROM ...
 EXCEPT [ALL]
 SELECT ... FROM ...
@@ -2647,16 +3503,17 @@ SELECT ... FROM ...
     - If B has a row in common with A then only the number of common rows in B
 rows matching that row is removed
 
-__Example:__ What Stats Club members are not execs?  
+__Example:__ What Stats Club members are not execs?
 
-
-```sql
+```
 SELECT name, quest_id
 FROM member
 EXCEPT
 SELECT name, questid
 FROM exec;
 ```
+
+
 
 <div style="max-height:1000px;max-width:1500px;overflow:auto;">
 <table border="1" class="dataframe">
@@ -2819,194 +3676,15 @@ FROM exec;
 
 
 
-## Subqueries
-
-Subqueries are queries contained in queries. These subqueries are contained in
-'(', ')'
-
-There are two types of subqueries:
-
-1. __Non-Correlated Subqueries:__ Can be run independently of the larger query.
-
-2. __Correlated Subqueries:__ Must be run concurrently with the outer query.
-They are dependent on the outer query.
-
-### Non-Correlated Subqueries
-
-__Non-Correlated Subquery:__ Any valid query within query that if executed by
-itself will produce a result (including empty set). These are enclosed in '(',
-')' in __FROM__, __WHERE__, or __HAVING__ clauses.
-
-__Example:__ What Stats Club execs are in charge of making posters?  
-
-
-```sql
-SELECT e.name, e.position
-FROM exec AS e
-WHERE e.questid IN (SELECT poster FROM event);
-```
-
-
-<div style="max-height:1000px;max-width:1500px;overflow:auto;">
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>name</th>
-      <th>position</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>     Dominick Byrd</td>
-      <td> Events</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>    Gilberto Cross</td>
-      <td> Events</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td> Judith B. Gibbons</td>
-      <td> Events</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td> Patrick Robertson</td>
-      <td> Events</td>
-    </tr>
-  </tbody>
-</table>
-</div>
-
-
-
-### Correlated Subqueries
-
-__Correlated  Subquery__ makes references to it's containing query, executing it
-for every candidate row referenced.
-- Correlated subqueries can appear in the __SELECT__, __WHERE__, or __HAVING__
-clauses.
-
-__Example:__ What majors do the current Stats Club execs enrolled in?
-- The member table has the information on majors but exec has the information on
-execs  
-
-
-```sql
-SELECT name, position,
-(SELECT faculty FROM member AS m WHERE m.quest_id = e.questid) AS faulty,
-(SELECT major FROM member AS m WHERE m.quest_id = e.questid) AS major
-FROM exec AS e;
-```
-
-
-<div style="max-height:1000px;max-width:1500px;overflow:auto;">
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>name</th>
-      <th>position</th>
-      <th>faulty</th>
-      <th>major</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>    Darrell Aucoin</td>
-      <td>     President</td>
-      <td> Math</td>
-      <td>     Stats</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td> Judith B. Gibbons</td>
-      <td>        Events</td>
-      <td> Math</td>
-      <td>   Act Sci</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>         Lamar Roy</td>
-      <td>       Finance</td>
-      <td> None</td>
-      <td>      None</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>    Gilberto Cross</td>
-      <td>        Events</td>
-      <td> None</td>
-      <td>      None</td>
-    </tr>
-    <tr>
-      <th>4</th>
-      <td>        Melba Lane</td>
-      <td>     President</td>
-      <td> None</td>
-      <td>      None</td>
-    </tr>
-    <tr>
-      <th>5</th>
-      <td>        Ruben Lamb</td>
-      <td>    Technology</td>
-      <td> Math</td>
-      <td>   Act Sci</td>
-    </tr>
-    <tr>
-      <th>6</th>
-      <td>      Hannah Mason</td>
-      <td> SeniorAdvisor</td>
-      <td> None</td>
-      <td>      None</td>
-    </tr>
-    <tr>
-      <th>7</th>
-      <td> Patrick Robertson</td>
-      <td>        Events</td>
-      <td> Math</td>
-      <td>     Stats</td>
-    </tr>
-    <tr>
-      <th>8</th>
-      <td>     Dominick Byrd</td>
-      <td>        Events</td>
-      <td> Math</td>
-      <td> Pure Math</td>
-    </tr>
-  </tbody>
-</table>
-</div>
-
-
-
-### Correlated vs Non-Correlated
-
-1. Correlated subquery is __dependent__ on outer query, non-correlated is
-__independent__.
-
-2. Correlated subquery is executed __concurrently__ with outer query, non-
-correlated is executed before.
-
-3. In general, for speed of execution:  
-<center>
-Correlated subquery << Non-Correlated subquery << Joins
-</center>
-
 ## WITH Clause
 
 __WITH clause:__ Makes a non-correlated subquery look like a table in the
 executed statement:
 
 - Increases readability of the query as well as ensure that if it is used in
-several different places, it will only be executed once  
+several different places, it will only be executed once
 
-
-```sql
+```
 WITH subquery_name [(colname1, ...)] AS
         (SELECT ...),
         subquery_name2 [(colname1, ...)] AS
@@ -3014,10 +3692,10 @@ WITH subquery_name [(colname1, ...)] AS
 SELECT ...
 ```
 
-__Example:__ Suppose you are doing a report for MathSoc detailing events, their
-budget, and expenses.
+__Example:__ Suppose you are doing a report for MathSoc detailing Stats Club
+events, budget, and expenses.
 
-```sql
+```
 WITH cost (event, expenses) AS
     (SELECT event, SUM(price)
     FROM expenses
@@ -3025,6 +3703,7 @@ WITH cost (event, expenses) AS
 SELECT e.name, e.type, e.budget, cost.expenses
 FROM event AS e INNER JOIN cost ON e.name = cost.event;
 ```
+
 
 
 <div style="max-height:1000px;max-width:1500px;overflow:auto;">
@@ -3071,7 +3750,7 @@ FROM event AS e INNER JOIN cost ON e.name = cost.event;
       <th>4</th>
       <td>  Intro to SQL 2</td>
       <td> educational</td>
-      <td>  90.0</td>
+      <td>   200</td>
       <td>  62.63</td>
     </tr>
     <tr>
@@ -3106,7 +3785,7 @@ FROM event AS e INNER JOIN cost ON e.name = cost.event;
 __CASE expressions:__ Similar to a series of if else statements executed for
 every entry in a table. A new value is returned for every row in the table.
 
-```sql
+```
 CASE [column]
         WHEN condition1 THEN result1
         WHEN condition2 THEN result2
@@ -3117,7 +3796,7 @@ END
 ```
 
 - The result can be of any datatype or the result of a correlated or non-
-correlated subquery (if the result is a single )
+correlated subquery (if the result is a single value)
 
 - CASE expressions are performed by themselves in the __SELECT__ clause or
 within a function or aggregate function
@@ -3128,7 +3807,7 @@ averages, etc. of particular occurrences
 __Example:__ Suppose like before we are preparing a report for MathSoc, but now
 we want to give a warning if the event is over budget or not.
 
-```sql
+```
 WITH cost (event, expenses) AS
     (SELECT event, SUM(price)
     FROM expenses
@@ -3136,10 +3815,11 @@ WITH cost (event, expenses) AS
 SELECT e.name, e.type, e.budget, cost.expenses,
     CASE
     WHEN e.budget - cost.expenses < 0 THEN 'Over budget'
-    ELSE 'On budget'
+    ELSE NULL
     END AS warning
 FROM event AS e INNER JOIN cost ON e.name = cost.event;
 ```
+
 
 
 <div style="max-height:1000px;max-width:1500px;overflow:auto;">
@@ -3161,7 +3841,7 @@ FROM event AS e INNER JOIN cost ON e.name = cost.event;
       <td>      social</td>
       <td>  90</td>
       <td>  58.57</td>
-      <td>   On budget</td>
+      <td>        None</td>
     </tr>
     <tr>
       <th>1</th>
@@ -3191,9 +3871,9 @@ FROM event AS e INNER JOIN cost ON e.name = cost.event;
       <th>4</th>
       <td>  Intro to SQL 2</td>
       <td> educational</td>
-      <td>  90</td>
+      <td> 200</td>
       <td>  62.63</td>
-      <td>   On budget</td>
+      <td>        None</td>
     </tr>
     <tr>
       <th>5</th>
@@ -3201,7 +3881,7 @@ FROM event AS e INNER JOIN cost ON e.name = cost.event;
       <td> educational</td>
       <td>  90</td>
       <td>  82.87</td>
-      <td>   On budget</td>
+      <td>        None</td>
     </tr>
     <tr>
       <th>6</th>
@@ -3209,7 +3889,7 @@ FROM event AS e INNER JOIN cost ON e.name = cost.event;
       <td> educational</td>
       <td>  90</td>
       <td>  77.21</td>
-      <td>   On budget</td>
+      <td>        None</td>
     </tr>
     <tr>
       <th>7</th>
@@ -3217,7 +3897,7 @@ FROM event AS e INNER JOIN cost ON e.name = cost.event;
       <td> educational</td>
       <td>  90</td>
       <td>  75.68</td>
-      <td>   On budget</td>
+      <td>        None</td>
     </tr>
   </tbody>
 </table>
@@ -3225,27 +3905,12 @@ FROM event AS e INNER JOIN cost ON e.name = cost.event;
 
 
 
-## SQL Functions
-
-There are many functions in SQLite and each implementation of SQL have different
-functions. Here are some random functions in SQLite:
-
-
-| Function | Description |  
-|----------|-------------|  
-| __ABS(col)__ | Absolute value of numeric column |  
-| __LENGTH(col)__ | Return length of string column |  
-| __LOWER(col)__ | Return the string column in lower case |  
-| __UPPER(col)__ | Return the string column in upper case |  
-| __RANDOM()__ |        A pseudo-random integer between -9223372036854775808 and +9223372036854775807 |
-
-
 ## ORDER BY Clause
 
 __ORDER BY Clause:__ Rearranges the rows of a result set according to a tuple of
 columns.
 
-```sql
+```
 SELECT column-list
 FROM table_name
 ORDER BY column1, column2, .. columnN [ASC | DESC];
@@ -3258,14 +3923,14 @@ ORDER BY column1, column2, .. columnN [ASC | DESC];
 
 __LIMIT Clause:__ Restrict the result set to the first n of rows.
 
-```sql
+```
 SELECT column1, column2, columnN
 FROM table_name
 LIMIT no_of_rows;
 ```
 - We can also offset where the restriction begins
 
-```sql
+```
 SELECT column1, column2, columnN
 FROM table_name
 LIMIT no_of_rows OFFSET row_num;
