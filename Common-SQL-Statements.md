@@ -55,6 +55,11 @@ SELECT *
 FROM table_name_1 AS t1 RIGHT OUTER JOIN table_name_2 AS t2 
   ON t1.column_name = t2.column_name;
 ```
+```sql
+SELECT *
+FROM table_name_1 AS t1 FULL OUTER JOIN table_name_2 AS t2 
+  ON t1.column_name = t2.column_name;
+```
 #### NATURAL JOIN
 ```sql
 SELECT *
