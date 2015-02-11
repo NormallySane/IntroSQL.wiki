@@ -106,10 +106,32 @@ SELECT *
 FROM table_name AS t
 WHERE t.column_name IN (SELECT statement);
 ```
+```sql
+SELECT *
+FROM (SELECT statement)
+WHERE condition;
+```
+```sql
+SELECT *
+FROM table_name AS t
+WHERE condition
+GROUP BY t.column_tuple
+HAVING t.column_name IN (SELECT statement);
+```
 #### Correlated Subqueries
 ```sql
-SELECT column_names, (SELECT statement) 
+SELECT column_names, (SELECT statement_returning_single_value) 
 FROM table_name;
+```
+```sql
+SELECT *
+FROM table_name
+WHERE EXISTS (SELECT statement);
+```
+```sql
+SELECT *
+FROM table_name
+WHERE EXISTS (SELECT statement);
 ```
 Places to put Subqueries:  
 
