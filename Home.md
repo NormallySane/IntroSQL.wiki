@@ -301,7 +301,8 @@ values is common between them)
 
 Θ__-Join and Equijoin:__ Join tuples from two different tables where some binary
 condition (Θ = {≥, ≤, >, <, =}) between two tables attributes is true. When Θ is
-=, the join is called an equijoin.
+=, the join is called an equijoin.  
+
 $$\theta=\left\{ \ge,\le,<,>,=\right\}$$
 
 __Set Operations:__ Set theory's unions, set difference, and cartesian product
