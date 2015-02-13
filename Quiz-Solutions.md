@@ -1,5 +1,14 @@
 # Presentation 1
 
+### Quiz: Normalization
+
+Normalize the following table:
+
+| Student Name | Quest ID | Course | Description | Section |
+|--------------|----------|--------|-------------|---------|
+| | | | | |
+
+
 ### Quiz: SELECT Clause
 
 Calculate the average of 2 random numbers.
