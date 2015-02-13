@@ -3763,6 +3763,8 @@ Break the problem into smaller problems:
 - What are the total expenses for social events?
 - What is the max budget for social events?
 
+### Hint
+
 Smaller Problems:
 - What are the total expenses for social events?
     - What events are social events?
