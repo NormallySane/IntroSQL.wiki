@@ -59,7 +59,6 @@ if (window.hljs && document.readyState && document.readyState === "complete") {
 
 
 <div id="using-sql-within-r" class="section level1">
-<h1>Using SQL Within R</h1>
 <p>For SQL within R, we usually need two packages:</p>
 <ol style="list-style-type: decimal">
 <li><p><strong>DBI</strong>: R Database Interface</p></li>
