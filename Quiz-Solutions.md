@@ -95,8 +95,9 @@ __Q:__ Where can a Non-Correlated subquery can be placed?
 __Q:__ Where can a Non-Correlated subquery can be placed?
 
 __Q:__ Using a non-correlated subquery, what are the names, locations, and
-descriptions of events that served pizza?
-1. Break the problem into smaller pieces: What are the events that served pizza?
+descriptions of events that served pizza?  
+
+1. Break the problem into smaller pieces: What are the events that served pizza?  
 2. Only retrieve values from the table `event` that `event.name` matches those
 values
 
