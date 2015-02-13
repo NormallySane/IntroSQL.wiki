@@ -109,7 +109,8 @@ limit?
 - Membership fee for Stats Club is 2 dollars
 
 <center>
-Social expenses = max {250, (MathSoc Members) * (5 + (Member fee) )}
+Social expenses = max {250, (MathSoc Members) * (5 + (Member fee) )}  
+
 Social expenses = max {250, (MathSoc Members) * 7}
 </center>
 
