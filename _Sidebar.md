@@ -1,6 +1,6 @@
 # Additional Pages
 [Common SQL Commands](https://github.com/NormallySane/IntroSQL/wiki/Common-SQL-Statements)  
-[Using SQL with R](https://github.com/NormallySane/IntroSQL/wiki/Using-SQL-with-R)
+[Using SQL with R](https://github.com/NormallySane/IntroSQL/wiki/Using-SQL-with-R)  
 [Quiz Solutions](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions)  
 # Content
 [Motivation](https://github.com/NormallySane/IntroSQL/wiki#motivation)  
