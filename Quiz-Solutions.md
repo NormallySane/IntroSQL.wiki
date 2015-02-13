@@ -114,6 +114,8 @@ Social expenses = max {250, (MathSoc Members) * (5 + (Member fee) )}
 Social expenses = max {250, (MathSoc Members) * 7}
 </center>
 
+## HINT
+---
 Break the problem into smaller problems:
 - What are the total expenses for social events?
 - What is the max budget for social events?
