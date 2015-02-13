@@ -1,3 +1,7 @@
+# Additional Pages
+[Common SQL Commands](https://github.com/NormallySane/IntroSQL/wiki/Common-SQL-Statements)  
+[Quiz Solutions](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions)  
+# Content
 [Motivation](https://github.com/NormallySane/IntroSQL/wiki#motivation)  
 [Different Implementations of SQL](https://github.com/NormallySane/IntroSQL/wiki#different-implementations-of-sql)  
 
