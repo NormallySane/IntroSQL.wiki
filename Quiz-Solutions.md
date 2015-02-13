@@ -8,6 +8,21 @@ Normalize the following table:
 |--------------|----------|--------|-------------|---------|
 | | | | | |
 
+### Quiz: Relational Algebra
+
+__Q1:__ What kind of operation is performed on the following table?
+<center>
+![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/quiz2a.png)
+</center>
+
+
+__Q2:__ What kind of operation is performed on the following table?
+<center>
+![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/quiz2b.png)
+</center>
+
+
+__Q3:__ What kinds of joins can performed on tables?
 
 ### Quiz: SELECT Clause
 
