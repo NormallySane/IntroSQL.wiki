@@ -1,13 +1,3 @@
-
-<head>
-
-<script type="text/javascript"
-  src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-
-MML_HTMLorMML">
-</script>
-
-</head>
-
 #Introduction to SQL
 ###Presented by: Darrell Aucoin
 
@@ -303,6 +293,7 @@ Normalize the following table:
 |--------------|----------|--------|-------------|---------|
 | | | | | |
 
+Solutions are [here](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions#quiz-normalization)
 
 ## Relational Algebra Operations
 
@@ -338,8 +329,9 @@ __Q2:__ What kind of operation is performed on the following table?
 </center>
 
 
-__Q3:__ What kinds of joins can peform on tables?
+__Q3:__ What kinds of joins can be performed on tables?
 
+Solutions are [here](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions#quiz-relational-algebra)
 
 ## Constraints
 
@@ -661,10 +653,9 @@ within SQLite.
 
 Calculate the average of 2 random numbers.
 
-
-
 __Q:__ What is the upper and lower case for the string __'UPPER or lower'__?
 
+Solutions are [here](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions#quiz-select-clause)
 
 ## FROM Clause
 
@@ -773,7 +764,7 @@ __Q:__ Who are the execs for Stats Club, and what are their positions, and
 emails?
 - Projection of name, position, and email from the table exec
 
-
+Solutions are [here](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions#quiz-from-clause)
 
 ## Aggregate Functions
 
@@ -995,7 +986,7 @@ __Q:__ How many __distinct__ majors of Stats Club members are there?
 
 - DISTINCT can be within aggregate functions
 
-
+Solutions are [here](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions#quiz-from-clause)
 
 ### Alias
 
@@ -1075,7 +1066,7 @@ Perform a query using a table alias, and use this table alias when referencing
 the column i.e. `table_alias.column_name`
 - This will be really important for bigger, more complicated queries
 
-
+Solutions are [here](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions#quiz-aliases)
 
 ## Selection (WHERE Clause)
 
@@ -1286,12 +1277,10 @@ WHERE name LIKE '_a%' OR  name LIKE '%b';
 __Q:__ What events for Stats Club are introductory talks?
 - Introductory talk names start with 'Intro'
 
-
-
 __Q:__ What Stats Club members have their first name starting with a letter
 __BETWEEN__ A and G?
 
-
+Solutions are [here](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions#quiz-filtering-where-clause)
 
 ### END OF PRESENTATION 1
 
@@ -1316,6 +1305,7 @@ __Q:__ What are the Stats Club exec positions?
 __Q:__ How many different Stats Club exec positions are there?
 - Note that we can use DISTINCT within aggregate functions
 
+Solutions are [here](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions#quiz-practice-questions)
 
 # Start of Second Presentation
 
@@ -1568,6 +1558,8 @@ total of all members.
 ### Quiz: Aggregation (GROUP BY Clause)
 
 __Q:__ What is the attendance for each Stats Club event?
+
+Solutions are [here](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions#quiz-aggregation-group-by-clause)
 
 ## Joins
 
@@ -2885,6 +2877,7 @@ are in change or organizing at least one event?
 ![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/StatClubTables2.png)
 </center>
 
+Solutions are [here](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions#quiz-joining-tables)
 
 ## Subqueries
 
@@ -3068,14 +3061,13 @@ __Q:__ Where can a Non-Correlated subquery can be placed?
 
 __Q:__ Where can a Non-Correlated subquery can be placed?
 
-
 __Q:__ Using a non-correlated subquery, what are the names, locations, and
 descriptions of events that served pizza?
 1. Break the problem into smaller pieces: What are the events that served pizza?
 2. Only retrieve values from the table `event` that `event.name` matches those
 values
 
-
+Solutions are [here](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions#quiz-subqueries)
 
 ## Set Operations
 
@@ -3781,6 +3773,7 @@ Smaller Problems:
 
 ##### Think about how to solve this for 5 mins
 
+Solutions are [here](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions#quiz-with-clause-hard)
 
 ## CASE Expressions
 
@@ -3925,7 +3918,7 @@ Club events. A score of various foods was given below. What is the average
 | meals | 2 |
 | veggie platter | 3 |
 
-
+Solutions are [here](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions#quiz-case-expressions)
 
 ## ORDER BY Clause
 
