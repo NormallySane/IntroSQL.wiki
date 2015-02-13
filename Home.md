@@ -1003,23 +1003,6 @@ FROM table_name;
 - Column aliases make the final table more readable and workable for
 subqueries
 
-#### Table Alias
-
-We can also give tables new names as well:  
-
-```sql
-SELECT table_alias_1.col_name, table_alias_2.col_name, ...
-FROM table_1 AS table_alias_1, table_2 AS table_alias_2;
-```  
-
-- Very useful when tables have common column names
-
-__Note:__ We can reference what table a column is coming from by a '.'  
-
-```python
-table_name.column_name
-```
-
 __Example:__ If we give column aliases for the previous table, we make the
 result more interpretiable:  
 
@@ -1057,6 +1040,24 @@ FROM example;
   </tbody>
 </table>
 </div>
+
+
+#### Table Alias
+
+We can also give tables new names as well:  
+
+```sql
+SELECT table_alias_1.col_name, table_alias_2.col_name, ...
+FROM table_1 AS table_alias_1, table_2 AS table_alias_2;
+```  
+
+- Very useful when tables have common column names
+
+__Note:__ We can reference what table a column is coming from by a '.'  
+
+```python
+table_name.column_name
+```
 
 
 
