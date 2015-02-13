@@ -1000,7 +1000,7 @@ SELECT col AS new_name
 FROM table_name;
 ```  
 
-- Column aliases make the final table more readiable and workiable for
+- Column aliases make the final table more readable and workable for
 subqueries
 
 #### Table Alias
@@ -3062,8 +3062,9 @@ __Q:__ Where can a Non-Correlated subquery can be placed?
 __Q:__ Where can a Non-Correlated subquery can be placed?
 
 __Q:__ Using a non-correlated subquery, what are the names, locations, and
-descriptions of events that served pizza?
-1. Break the problem into smaller pieces: What are the events that served pizza?
+descriptions of events that served pizza?  
+
+1. Break the problem into smaller pieces: What are the events that served pizza?  
 2. Only retrieve values from the table `event` that `event.name` matches those
 values
 
