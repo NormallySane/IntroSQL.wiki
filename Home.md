@@ -6,6 +6,8 @@
 
 # How to Follow Along
 
+This tutorial is designed around, people working with SQLite as they are learning the material. SQLite Browser is used to help ease people into the language.
+
 ##Installation of SQLite Browser
 
 
