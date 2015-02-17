@@ -1,4 +1,3 @@
-
 <html xmlns="http://www.w3.org/1999/xhtml">
 
 <head>
@@ -141,43 +140,52 @@ result</code></pre>
 m = dbDriver(&quot;SQLite&quot;)
 con = dbConnect(m, &quot;/Users/darrellaucoin/GitHub/IntroSQL/stats_club.db&quot;)
 result = dbGetQuery(con,
-                   &quot;SELECT name, type, start_time, end_time, location
+                   &quot;SELECT name, start_time, location
                    FROM event;&quot;)
 result</code></pre>
-<pre><code>##              name        type          start_time            end_time
-## 1             BOT      social 2015-01-28 19:00:00 2015-01-28 22:00:00
-## 2             EOT      social                &lt;NA&gt;                &lt;NA&gt;
-## 3 Intro to Hadoop educational                &lt;NA&gt;                &lt;NA&gt;
-## 4    Intro to SQL educational 2015-02-05 18:00:00 2015-02-05 19:30:00
-## 5       Prof Talk educational                &lt;NA&gt;                &lt;NA&gt;
-## 6  Intro to SQL 2 educational                &lt;NA&gt;                &lt;NA&gt;
-## 7     Prof Talk 2 educational                &lt;NA&gt;                &lt;NA&gt;
-## 8     Prof Talk 3 educational                &lt;NA&gt;                &lt;NA&gt;
-##   location
-## 1    C &amp; D
-## 2     &lt;NA&gt;
-## 3     &lt;NA&gt;
-## 4  MC-3003
-## 5     &lt;NA&gt;
-## 6     &lt;NA&gt;
-## 7     &lt;NA&gt;
-## 8     &lt;NA&gt;</code></pre>
+<pre><code>##              name          start_time location
+## 1             BOT 2015-01-28 19:00:00    C &amp; D
+## 2             EOT                &lt;NA&gt;     &lt;NA&gt;
+## 3 Intro to Hadoop                &lt;NA&gt;     &lt;NA&gt;
+## 4    Intro to SQL 2015-02-05 18:00:00  MC-3003
+## 5       Prof Talk                &lt;NA&gt;     &lt;NA&gt;
+## 6  Intro to SQL 2                &lt;NA&gt;     &lt;NA&gt;
+## 7     Prof Talk 2                &lt;NA&gt;     &lt;NA&gt;
+## 8     Prof Talk 3                &lt;NA&gt;     &lt;NA&gt;</code></pre>
 <pre class="r"><code>dbDisconnect(con)</code></pre>
 <pre><code>## [1] TRUE</code></pre>
 </div>
 <div id="connecting-to-local-file-system-using-mysql" class="section level2">
 <h2>Connecting to Local File System using MySQL</h2>
-<pre class="r"><code>library(&quot;RMySQL&quot;) 
-m = dbDriver(&quot;MySQL&quot;)
-conn = dbConnect(m, user=&quot;user_name&quot;, db=&quot;database_name&quot;,
-                host=&quot;localhost&quot;,
-                password=&quot;password&quot;)
+<pre class="r"><code>library(&quot;RMySQL&quot;) </code></pre>
+<pre><code>## 
+## Attaching package: 'RMySQL'
+## 
+## The following objects are masked from 'package:RSQLite':
+## 
+##     dbBuildTableDefinition, isIdCurrent</code></pre>
+<pre class="r"><code>m = dbDriver(&quot;MySQL&quot;)
+conn = dbConnect(m, user=&quot;darrell&quot;, db=&quot;stats_club&quot;,
+                 host=&quot;localhost&quot;,
+                 password=&quot;pass&quot;)
 query = dbSendQuery(conn,
-                   &quot;select *
-                   from table_name;&quot;)
+                    &quot;SELECT name, start_time, location
+                   FROM event&quot;)
 result = fetch(query)
-head(result)
-dbDisconnect(conn)</code></pre>
+dbClearResult(query)</code></pre>
+<pre><code>## [1] TRUE</code></pre>
+<pre class="r"><code>print(result)</code></pre>
+<pre><code>##              name          start_time location
+## 1             BOT 2015-01-28 19:00:00    C &amp; D
+## 2             EOT                &lt;NA&gt;     &lt;NA&gt;
+## 3 Intro to Hadoop                &lt;NA&gt;     &lt;NA&gt;
+## 4    Intro to SQL 2015-02-05 18:00:00  MC-3003
+## 5  Intro to SQL 2                &lt;NA&gt;     &lt;NA&gt;
+## 6       Prof Talk                &lt;NA&gt;     &lt;NA&gt;
+## 7     Prof Talk 2                &lt;NA&gt;     &lt;NA&gt;
+## 8     Prof Talk 3                &lt;NA&gt;     &lt;NA&gt;</code></pre>
+<pre class="r"><code>dbDisconnect(conn)</code></pre>
+<pre><code>## [1] TRUE</code></pre>
 </div>
 <div id="connecting-to-remote-server-using-mysql" class="section level2">
 <h2>Connecting to Remote Server using MySQL</h2>
@@ -185,8 +193,11 @@ dbDisconnect(conn)</code></pre>
     host=&quot;genome-mysql.cse.ucsc.edu&quot;)
 result = dbGetQuery(hg19, 
         &quot;SELECT COUNT(*) FROM affyU133Plus2&quot;)
-dbDisconnect(hg19)
-print(result)</code></pre>
+dbDisconnect(hg19)</code></pre>
+<pre><code>## [1] TRUE</code></pre>
+<pre class="r"><code>print(result)</code></pre>
+<pre><code>##   COUNT(*)
+## 1    58463</code></pre>
 </div>
 
 
