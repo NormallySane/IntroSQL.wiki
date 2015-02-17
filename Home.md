@@ -150,11 +150,7 @@ __Record (Row):__ A tuple of columns describing an entity or action of an
 entity.
 
 __Table:__ A collection of rows. Usually in reference a persistent table saved
-permanently to memory
-
-<center>
-![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/RelationalDatabase.png)
-</center>
+permanently to memory  
 
 __Result set:__ A non-persistent table, usually the result of a query.
 
