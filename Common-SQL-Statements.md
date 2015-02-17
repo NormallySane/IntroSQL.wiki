@@ -1,4 +1,17 @@
 # Querying
+Execution order for queries:  
+1. FROM
+2. ON
+3. OUTER/INNER
+4. WHERE
+5. GROUP BY
+6. ROLLUP / CUBE
+7. HAVING
+8. SELECT
+9. DISTINCT
+10. ORDER BY
+11. LIMIT / TOP
+
 #### Basic query
 ```sql
 SELECT *
