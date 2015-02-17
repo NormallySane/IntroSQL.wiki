@@ -256,6 +256,14 @@ DROP VIEW view_name;
 INSERT INTO table_name(column_name_1, ...)
 VALUES (value_1, ...);
 ```
+
+Inserting the result of a query into a table.
+
+```sql
+INSERT INTO table_name(column_name_1, ...)
+SELECT statement;
+```
+
 # Updating a Row
 ```sql
 UPDATE table_name
