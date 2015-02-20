@@ -267,7 +267,9 @@ DROP VIEW view_name;
 # Inserting a Row
 ```sql
 INSERT INTO table_name(column_name_1, ...)
-VALUES (value_1, ...);
+VALUES (value_1, ...),
+(value_1, ...),
+...;
 ```
 
 Inserting the result of a query into a table.
