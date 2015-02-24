@@ -20,10 +20,9 @@ file](https://github.com/NormallySane/IntroSQL/archive/master.zip)
 1. Open SQLite browser
 2. Open `stats_club.db` database file in the downloaded directory
 3. Click on 'Execute SQL' tab
-    1. Open SQL file `IntroSQL.sql` file in the downloaded directory
+    1. Open SQL file `IntroSQL_Presentation1.sql` file in the downloaded directory, `IntroSQL_Presentation2.sql` for second presentation.
     2. Follow along with file, executing statement as topics dictate
-4. Content of the talk is on https://github.com/NormallySane/IntroSQL/wiki (open
-in your favorite browser)
+4. Content of the talk is on https://github.com/NormallySane/IntroSQL/wiki (open in your favorite browser)
 
 
 - SQLite browser is a great tool for learning SQLite and SQL in general
