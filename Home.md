@@ -1,3 +1,4 @@
+
 #Introduction to SQL
 ###Presented by: Darrell Aucoin
 
@@ -6,34 +7,7 @@
 
 # How to Follow Along
 
-This tutorial is designed around, people working with SQLite as they are learning the material. SQLite Browser is used to help ease people into the language.
-
-##Installation of SQLite Browser
-
-
-[SQLite Browser webpage](http://sqlitebrowser.org/)
-
-### Windows
-
-Download and install the file below
-
-[Windows download](https://github.com/sqlitebrowser/sqlitebrowser/releases/download/v3.5.1/sqlitebrowser-3.5.1-win32.exe)
-
-### Mac
-
-Download and install the package below
-
-[Mac download](https://github.com/sqlitebrowser/sqlitebrowser/releases/download/v3.5.1/sqlitebrowser-3.5.1.dmg)
-
-### Ubuntu and Linux Mint
-
-In terminal execute the following command
-
-```
-sudo apt-get install sqlitebrowser
-```
-
-## Get the material  
+#### Get the material  
 
 1. Go to https://github.com/NormallySane/IntroSQL
 2. Download [zip
@@ -150,7 +124,11 @@ __Record (Row):__ A tuple of columns describing an entity or action of an
 entity.
 
 __Table:__ A collection of rows. Usually in reference a persistent table saved
-permanently to memory  
+permanently to memory
+
+<center>
+![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/RelationalDatabase.png)
+</center>
 
 __Result set:__ A non-persistent table, usually the result of a query.
 
@@ -316,7 +294,6 @@ Normalize the following table:
 |--------------|----------|--------|-------------|---------|
 | | | | | |
 
-Solutions are [here](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions#quiz-normalization)
 
 ## Relational Algebra Operations
 
@@ -352,9 +329,8 @@ __Q2:__ What kind of operation is performed on the following table?
 </center>
 
 
-__Q3:__ What kinds of joins can be performed on tables?
+__Q3:__ What kinds of joins can peform on tables?
 
-Solutions are [here](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions#quiz-relational-algebra)
 
 ## Constraints
 
@@ -676,9 +652,10 @@ within SQLite.
 
 Calculate the average of 2 random numbers.
 
+
+
 __Q:__ What is the upper and lower case for the string __'UPPER or lower'__?
 
-Solutions are [here](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions#quiz-select-clause)
 
 ## FROM Clause
 
@@ -787,7 +764,7 @@ __Q:__ Who are the execs for Stats Club, and what are their positions, and
 emails?
 - Projection of name, position, and email from the table exec
 
-Solutions are [here](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions#quiz-from-clause)
+
 
 ## Aggregate Functions
 
@@ -1009,7 +986,7 @@ __Q:__ How many __distinct__ majors of Stats Club members are there?
 
 - DISTINCT can be within aggregate functions
 
-Solutions are [here](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions#quiz-from-clause)
+
 
 ### Alias
 
@@ -1023,8 +1000,25 @@ SELECT col AS new_name
 FROM table_name;
 ```  
 
-- Column aliases make the final table more readable and workable for
+- Column aliases make the final table more readiable and workiable for
 subqueries
+
+#### Table Alias
+
+We can also give tables new names as well:  
+
+```sql
+SELECT table_alias_1.col_name, table_alias_2.col_name, ...
+FROM table_1 AS table_alias_1, table_2 AS table_alias_2;
+```  
+
+- Very useful when tables have common column names
+
+__Note:__ We can reference what table a column is coming from by a '.'  
+
+```python
+table_name.column_name
+```
 
 __Example:__ If we give column aliases for the previous table, we make the
 result more interpretiable:  
@@ -1065,24 +1059,6 @@ FROM example;
 </div>
 
 
-#### Table Alias
-
-We can also give tables new names as well:  
-
-```sql
-SELECT table_alias_1.col_name, table_alias_2.col_name, ...
-FROM table_1 AS table_alias_1, table_2 AS table_alias_2;
-```  
-
-- Very useful when tables have common column names
-
-__Note:__ We can reference what table a column is coming from by a '.'  
-
-```python
-table_name.column_name
-```
-
-
 
 ###  Quiz: Aliases
 
@@ -1090,7 +1066,7 @@ Perform a query using a table alias, and use this table alias when referencing
 the column i.e. `table_alias.column_name`
 - This will be really important for bigger, more complicated queries
 
-Solutions are [here](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions#quiz-aliases)
+
 
 ## Selection (WHERE Clause)
 
@@ -1219,9 +1195,29 @@ WHERE name LIKE 'F%';
 </table>
 </div>
 
+#### Operator Modifiers
+
+##### ALL, ANY or SOME Operator Modifiers
+
+The operators =, <>, !=, >, <, >=, <= can be used with a list of values and the
+operators `ALL` or `ANY / SOME`.
+
+- SQLite does __NOT__ have `ALL` or `ANY / SOME` implemented
+
+__ANY, SOME__ Operator returns true, if operator is true for any value in the
+set.
 
 
-### AND, OR Operators
+__ALL__ Operator returns true, if operator is true for any value in the set.
+
+
+```sql
+SELECT *
+FROM table_name
+WHERE column_name < ALL (subquery_returning_one_column);
+```
+
+##### AND, OR Operators
 
 A group of filter conditions can be linked together with AND or OR operators.
 
@@ -1301,10 +1297,12 @@ WHERE name LIKE '_a%' OR  name LIKE '%b';
 __Q:__ What events for Stats Club are introductory talks?
 - Introductory talk names start with 'Intro'
 
+
+
 __Q:__ What Stats Club members have their first name starting with a letter
 __BETWEEN__ A and G?
 
-Solutions are [here](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions#quiz-filtering-where-clause)
+
 
 ### END OF PRESENTATION 1
 
@@ -1329,7 +1327,6 @@ __Q:__ What are the Stats Club exec positions?
 __Q:__ How many different Stats Club exec positions are there?
 - Note that we can use DISTINCT within aggregate functions
 
-Solutions are [here](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions#quiz-practice-questions)
 
 # Start of Second Presentation
 
@@ -1582,8 +1579,6 @@ total of all members.
 ### Quiz: Aggregation (GROUP BY Clause)
 
 __Q:__ What is the attendance for each Stats Club event?
-
-Solutions are [here](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions#quiz-aggregation-group-by-clause)
 
 ## Joins
 
@@ -2901,7 +2896,6 @@ are in change or organizing at least one event?
 ![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/StatClubTables2.png)
 </center>
 
-Solutions are [here](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions#quiz-joining-tables)
 
 ## Subqueries
 
@@ -3085,14 +3079,14 @@ __Q:__ Where can a Non-Correlated subquery can be placed?
 
 __Q:__ Where can a Non-Correlated subquery can be placed?
 
-__Q:__ Using a non-correlated subquery, what are the names, locations, and
-descriptions of events that served pizza?  
 
-1. Break the problem into smaller pieces: What are the events that served pizza?  
+__Q:__ Using a non-correlated subquery, what are the names, locations, and
+descriptions of events that served pizza?
+1. Break the problem into smaller pieces: What are the events that served pizza?
 2. Only retrieve values from the table `event` that `event.name` matches those
 values
 
-Solutions are [here](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions#quiz-subqueries)
+
 
 ## Set Operations
 
@@ -3776,17 +3770,14 @@ below. What is the max cap for social expenses and is Stats Club over this
 limit?
 - Membership fee for Stats Club is 2 dollars
 
-<center>
-Social expenses = max {250, (MathSoc Members) * (5 + (Member fee) )}  
-
-Social expenses = max {250, (MathSoc Members) * 7}
-</center>
+$$\begin{aligned}Social\, expenses & = & \max\left\{
+250,\left(MathSoc\, Members\right)\times \left(5+\left(Member\, fee\right)\right)\right\} \\
+ & = & \max\left\{ 250,\left(MathSoc\, Members \right) \times 7\right\}
+\end{aligned}$$
 
 Break the problem into smaller problems:
 - What are the total expenses for social events?
 - What is the max budget for social events?
-
-### Hint
 
 Smaller Problems:
 - What are the total expenses for social events?
@@ -3794,14 +3785,13 @@ Smaller Problems:
 
 - What is the max cap for social events?
     - What is the result of the formula
-    <center>(MathSoc Members) * 7</center>
+    $$\left(MathSoc\, Members\right)\times7$$
         - What are the number of Stats Club members who are in the Math Faculty
 (aka MathSoc members)?
     - How do we find the max value between this number and 250?
 
 ##### Think about how to solve this for 5 mins
 
-Solutions are [here](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions#quiz-with-clause-hard)
 
 ## CASE Expressions
 
@@ -3932,7 +3922,7 @@ FROM event AS e INNER JOIN cost ON e.name = cost.event;
 __Q:__ Suppose we are interested in the healthiness of our food options at Stats
 Club events. A score of various foods was given below. What is the average
 'healthiness' of Stats Club events?
-- The average of the score values for all of the foods at Stats Club events.
+
 
 | Food | Score |
 |------|-------|
@@ -3946,7 +3936,7 @@ Club events. A score of various foods was given below. What is the average
 | meals | 2 |
 | veggie platter | 3 |
 
-Solutions are [here](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions#quiz-case-expressions)
+
 
 ## ORDER BY Clause
 
@@ -4205,9 +4195,8 @@ LIMIT 10;
 
 ### Quiz: ORDER BY and LIMIT Clause
 
-__Q:__ What are the top 10 highest priced items in expenses?  
+__Q:__ What are the top 10 highest priced items in expenses?
 
-Solutions are [here](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions#quiz-order-by-and-limit-clause)
 
 
 ### Topics Not Covered
