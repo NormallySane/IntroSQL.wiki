@@ -152,5 +152,6 @@ Club events. A score of various foods was given below. What is the average
 | meals | 2 |
 | veggie platter | 3 |
 
+### Quiz: ORDER BY and LIMIT Clause
 
-
+__Q:__ What are the top 10 highest priced items in expenses?
