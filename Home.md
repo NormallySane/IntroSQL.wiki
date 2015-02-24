@@ -4203,7 +4203,11 @@ LIMIT 10;
 </table>
 </div>
 
+### Quiz: ORDER BY and LIMIT Clause
 
+__Q:__ What are the top 10 highest priced items in expenses?  
+
+Solutions are [here](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions#quiz-order-by-and-limit-clause)
 
 
 ### Topics Not Covered
