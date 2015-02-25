@@ -1216,6 +1216,154 @@ FROM table_name
 WHERE column_name < ALL (subquery_returning_one_column);
 ```
 
+__Example:__ What are the expenses for non-social events? (`ALL`, `ANY`, and `SOME` are not implmented in SQLite)
+
+```sql
+SELECT * 
+FROM expenses 
+WHERE event != ALL (SELECT name 
+                    FROM event
+                    WHERE type = 'social');
+```
+
+<div style="max-height:1000px;max-width:1500px;overflow:auto;">
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>event</th>
+      <th>expense</th>
+      <th>price</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0 </th>
+      <td>                   Intro to SQL</td>
+      <td>   pizza</td>
+      <td> 87.43</td>
+    </tr>
+    <tr>
+      <th>1 </th>
+      <td>                   Intro to SQL</td>
+      <td>     pop</td>
+      <td> 15.34</td>
+    </tr>
+    <tr>
+      <th>2 </th>
+      <td>                Intro to Hadoop</td>
+      <td>  coffee</td>
+      <td> 23.12</td>
+    </tr>
+    <tr>
+      <th>3 </th>
+      <td>                Intro to Hadoop</td>
+      <td>   water</td>
+      <td> 10.23</td>
+    </tr>
+    <tr>
+      <th>4 </th>
+      <td>                Intro to Hadoop</td>
+      <td>  donuts</td>
+      <td> 53.23</td>
+    </tr>
+    <tr>
+      <th>5 </th>
+      <td>                Intro to Hadoop</td>
+      <td> cookies</td>
+      <td> 10.23</td>
+    </tr>
+    <tr>
+      <th>6 </th>
+      <td>    Intro to SQL: Basic Queries</td>
+      <td> cookies</td>
+      <td> 10.23</td>
+    </tr>
+    <tr>
+      <th>7 </th>
+      <td>    Intro to SQL: Basic Queries</td>
+      <td>  donuts</td>
+      <td> 20.34</td>
+    </tr>
+    <tr>
+      <th>8 </th>
+      <td>    Intro to SQL: Basic Queries</td>
+      <td>     pop</td>
+      <td> 21.54</td>
+    </tr>
+    <tr>
+      <th>9 </th>
+      <td>    Intro to SQL: Basic Queries</td>
+      <td>   water</td>
+      <td> 10.52</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>                      Prof Talk</td>
+      <td>     pop</td>
+      <td> 20.31</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>                      Prof Talk</td>
+      <td>   pizza</td>
+      <td> 62.56</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>                    Prof Talk 2</td>
+      <td>   pizza</td>
+      <td> 61.56</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>                    Prof Talk 2</td>
+      <td>     pop</td>
+      <td> 15.65</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>                    Prof Talk 3</td>
+      <td>   pizza</td>
+      <td> 62.45</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>                    Prof Talk 3</td>
+      <td>     pop</td>
+      <td> 13.23</td>
+    </tr>
+    <tr>
+      <th>16</th>
+      <td> Intro to SQL: Advanced Queries</td>
+      <td> cookies</td>
+      <td> 10.23</td>
+    </tr>
+    <tr>
+      <th>17</th>
+      <td> Intro to SQL: Advanced Queries</td>
+      <td>  donuts</td>
+      <td> 20.34</td>
+    </tr>
+    <tr>
+      <th>18</th>
+      <td> Intro to SQL: Advanced Queries</td>
+      <td>     pop</td>
+      <td> 21.54</td>
+    </tr>
+    <tr>
+      <th>19</th>
+      <td> Intro to SQL: Advanced Queries</td>
+      <td>   water</td>
+      <td> 10.52</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+
+
+
 #### AND, OR Operators
 
 A group of filter conditions can be linked together with AND or OR operators.
