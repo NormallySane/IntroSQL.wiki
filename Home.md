@@ -1216,7 +1216,7 @@ FROM table_name
 WHERE column_name < ALL (subquery_returning_one_column);
 ```
 
-##### AND, OR Operators
+#### AND, OR Operators
 
 A group of filter conditions can be linked together with AND or OR operators.
 
