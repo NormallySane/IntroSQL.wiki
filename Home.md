@@ -1203,11 +1203,11 @@ operators `ALL` or `ANY / SOME`.
 
 - SQLite does __NOT__ have `ALL` or `ANY / SOME` implemented
 
-__ANY, SOME__ Operator returns true, if operator is true for any value in the
+__ANY, SOME__ Operator returns true, if operator is true for __any__ value in the
 set.
 
 
-__ALL__ Operator returns true, if operator is true for any value in the set.
+__ALL__ Operator returns true, if operator is true for __all__ values in the set.
 
 
 ```sql
