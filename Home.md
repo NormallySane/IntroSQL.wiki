@@ -125,10 +125,6 @@ entity.
 __Table:__ A collection of rows. Usually in reference a persistent table saved
 permanently to memory
 
-<center>
-![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/RelationalDatabase.png)
-</center>
-
 __Result set:__ A non-persistent table, usually the result of a query.
 
 __(Virtual) View:__ A named query saved into memory and performed whenever it is
