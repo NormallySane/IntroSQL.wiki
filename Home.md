@@ -7,7 +7,7 @@
 
 # How to Follow Along
 
-#Installation of SQLite Browser
+## Installation of SQLite Browser
 
 
 [SQLite Browser webpage](http://sqlitebrowser.org/)
