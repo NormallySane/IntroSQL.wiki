@@ -1,4 +1,3 @@
-
 #Introduction to SQL
 ###Presented by: Darrell Aucoin
 
@@ -3942,7 +3941,8 @@ limit?
 - Membership fee for Stats Club is 2 dollars
 
 <center>
-Social expenses = max{250, (MathSoc_Members) * (5 + (Member_fee))}
+Social expenses = max{250, (MathSoc_Members) * (5 + (Member_fee))}  
+
 Social expenses = max{250, (MathSoc_Members) * 7}
 </center>
 
