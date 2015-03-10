@@ -3,6 +3,7 @@
 
 ###Stats Club
 
+[![IMAGE ALT TEXT HERE](http://img.youtube.com/vi/jAWFG7yGh7M/0.jpg)](http://www.youtube.com/watch?v=jAWFG7yGh7M)
 
 # How to Follow Along
 
