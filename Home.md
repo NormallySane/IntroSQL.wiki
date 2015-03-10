@@ -315,6 +315,7 @@ Normalize the following table:
 |--------------|----------|--------|-------------|---------|
 | | | | | |
 
+Solutions are [here](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions#quiz-normalization)
 
 ## Relational Algebra Operations
 
@@ -352,6 +353,7 @@ __Q2:__ What kind of operation is performed on the following table?
 
 __Q3:__ What kinds of joins can peform on tables?
 
+Solutions are [here](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions#quiz-relational-algebra)
 
 ## Constraints
 
@@ -679,6 +681,7 @@ Calculate the average of 2 random numbers.
 
 __Q:__ What is the upper and lower case for the string __'UPPER or lower'__?
 
+Solutions are [here](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions#quiz-select-clause)
 
 ## FROM Clause
 
@@ -787,7 +790,7 @@ __Q:__ Who are the execs for Stats Club, and what are their positions, and
 emails?
 - Projection of name, position, and email from the table exec
 
-
+Solutions are [here](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions#quiz-from-clause)
 
 ## Aggregate Functions
 
@@ -1009,7 +1012,7 @@ __Q:__ How many __distinct__ majors of Stats Club members are there?
 
 - DISTINCT can be within aggregate functions
 
-
+Solutions are [here](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions#quiz-distinct)
 
 ### Alias
 
@@ -1089,7 +1092,7 @@ Perform a query using a table alias, and use this table alias when referencing
 the column i.e. `table_alias.column_name`
 - This will be really important for bigger, more complicated queries
 
-
+Solutions are [here](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions#quiz-aliases)
 
 ## Selection (WHERE Clause)
 
