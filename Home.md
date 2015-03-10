@@ -2,9 +2,9 @@
 ###Presented by: Darrell Aucoin
 
 ###Stats Club
-
+<center>
 [![IMAGE ALT TEXT HERE](http://img.youtube.com/vi/jAWFG7yGh7M/0.jpg)](http://www.youtube.com/watch?v=jAWFG7yGh7M)
-
+</center>
 # How to Follow Along
 
 ## Installation of SQLite Browser
