@@ -739,24 +739,6 @@ FROM exec_position;
 </table>
 </div>
 
-
-
-
-### Quiz: Practice Questions
-
-__Q:__ What events have dates specified?
-
-__Q:__ What events don't have dates specified?
-
-__Q:__ What Stats Club members are in Stats, Act Sci, or CS?
-- Recall the `IN` predicate operator
-
-__Q:__ What are the Stats Club exec positions?
-- Avoid duplication of positions
-
-__Q:__ How many different Stats Club exec positions are there?
-- Note that we can use DISTINCT within aggregate functions
-
 ### Quiz: Aggregation (GROUP BY Clause)
 
 __Q:__ What is the attendance for each Stats Club event?
