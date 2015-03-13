@@ -9,7 +9,6 @@ YouTube Presentation 2: Filtering, Aggregation, Joining, etc.
 [![IMAGE ALT TEXT HERE](http://img.youtube.com/vi/jAWFG7yGh7M/0.jpg)](http://www.youtube.com/watch?v=dWkHE9BZFSk)  
 </center>
 
-http://youtu.be/dWkHE9BZFSk
 # How to Follow Along
 
 ## Installation of SQLite Browser
