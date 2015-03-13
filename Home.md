@@ -3255,7 +3255,7 @@ Correlated subquery < Non-Correlated subquery < Joins
 
 __Q:__ Where can a Non-Correlated subquery can be placed?
 
-__Q:__ Where can a Non-Correlated subquery can be placed?
+__Q:__ Where can a Correlated subquery can be placed?
 
 
 __Q:__ Using a non-correlated subquery, what are the names, locations, and
