@@ -860,7 +860,7 @@ __Q:__ Where can a Non-Correlated subquery can be placed?
 
 __A:__ in the __FROM__, __WHERE__, and __HAVING__ clauses
 
-__Q:__ Where can a Non-Correlated subquery can be placed?
+__Q:__ Where can a Correlated subquery can be placed?
 
 __A:__ in the __SELECT__, __WHERE__, and __HAVING__ clauses
 
