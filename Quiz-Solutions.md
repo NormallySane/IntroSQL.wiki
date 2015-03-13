@@ -330,6 +330,7 @@ FROM event AS e;
 </table>
 </div>
 
+# Presentation 2
 ### Quiz: Filtering (WHERE Clause)
 
 __Q:__ What events for Stats Club are introductory talks?
@@ -755,8 +756,6 @@ __Q:__ What are the Stats Club exec positions?
 
 __Q:__ How many different Stats Club exec positions are there?
 - Note that we can use DISTINCT within aggregate functions
-
-# Presentation 2
 
 ### Quiz: Aggregation (GROUP BY Clause)
 
