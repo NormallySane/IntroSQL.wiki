@@ -5,7 +5,7 @@
 <center>
 YouTube SQL Presentation 1: Theory and Introduction to SQL Language
 [![IMAGE ALT TEXT HERE](http://img.youtube.com/vi/jAWFG7yGh7M/0.jpg)](http://www.youtube.com/watch?v=jAWFG7yGh7M)  
-YouTube Presentation 2: Filtering, Aggregation, Joining, etc.
+YouTube SQL Presentation 2: Filtering, Aggregation, Joining, etc.
 [![IMAGE ALT TEXT HERE](http://img.youtube.com/vi/jAWFG7yGh7M/0.jpg)](http://www.youtube.com/watch?v=dWkHE9BZFSk)  
 </center>
 
