@@ -342,19 +342,12 @@ of tuples performed on tuples of different tables.
 
 ### Quiz: Relational Algebra
 
-__Q1:__ What kind of operation is performed on the following table?
+__Q1:__ What kind of operation is performed on the following tables?
 <center>
 ![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/quiz2a.png)
 </center>
 
-
-__Q2:__ What kind of operation is performed on the following table?
-<center>
-![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/quiz2b.png)
-</center>
-
-
-__Q3:__ What kinds of joins can peform on tables?
+__Q2:__ What kinds of joins can peform on tables?
 
 Solutions are [here](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions#quiz-relational-algebra)
 
