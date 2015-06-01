@@ -143,8 +143,10 @@ WHERE EXISTS (SELECT statement);
 ```
 ```sql
 SELECT *
-FROM table_name
-WHERE EXISTS (SELECT statement);
+FROM table_name AS t
+WHERE condition
+GROUP BY t.column_tuple
+HAVING t.column_name IN (SELECT statement);
 ```
 Places to put Subqueries:  
 
