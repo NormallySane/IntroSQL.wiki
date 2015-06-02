@@ -1470,34 +1470,6 @@ __Q:__ What events for Stats Club are introductory talks?
 __Q:__ What Stats Club members have their first name starting with a letter
 __BETWEEN__ A and G?
 
-
-
-### END OF PRESENTATION 1
-
-## Further Practice Questions?
-
-### Quiz: Practice Questions
-
-__Q:__ What events have dates specified?
-
-
-__Q:__ What events don't have dates specified?
-
-
-__Q:__ What Stats Club members are in Stats, Act Sci, or CS?
-- Recall the `IN` predicate operator
-
-
-__Q:__ What are the Stats Club exec positions?
-- Avoid duplication of positions
-
-
-__Q:__ How many different Stats Club exec positions are there?
-- Note that we can use DISTINCT within aggregate functions
-
-
-# Start of Second Presentation
-
 ## GROUP BY Clause
 
 - GROUP BY clause groups the table by a column (or tuple of columns) and applies
@@ -4370,11 +4342,33 @@ LIMIT 10;
 __Q:__ What are the top 10 highest priced items in expenses?
 
 
+## Further Practice Questions?
+
+### Quiz: Practice Questions
+
+__Q:__ What events have dates specified?
+
+
+__Q:__ What events don't have dates specified?
+
+
+__Q:__ What Stats Club members are in Stats, Act Sci, or CS?
+- Recall the `IN` predicate operator
+
+
+__Q:__ What are the Stats Club exec positions?
+- Avoid duplication of positions
+
+
+__Q:__ How many different Stats Club exec positions are there?
+- Note that we can use DISTINCT within aggregate functions
+
 
 ### Topics Not Covered
 - How to create a database
     - Creating tables
     - Creating constraints
+    - Window functions
     - Indices
     - Views
     - How to insert, delete, alter, drop, etc. data in a table
