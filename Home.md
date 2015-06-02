@@ -1470,6 +1470,8 @@ __Q:__ What events for Stats Club are introductory talks?
 __Q:__ What Stats Club members have their first name starting with a letter
 __BETWEEN__ A and G?
 
+Solutions are [here](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions#quiz-filtering-where-clause)
+
 ## GROUP BY Clause
 
 - GROUP BY clause groups the table by a column (or tuple of columns) and applies
@@ -1719,6 +1721,8 @@ total of all members.
 ### Quiz: Aggregation (GROUP BY Clause)
 
 __Q:__ What is the attendance for each Stats Club event?
+
+Solutions are [here](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions#quiz-aggregation-group-by-clause)
 
 ## Joins
 
@@ -3036,6 +3040,7 @@ are in change or organizing at least one event?
 ![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/StatClubTables2.png)
 </center>
 
+Solutions are [here](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions#quiz-joining-tables)  
 
 ## Subqueries
 
@@ -3227,7 +3232,7 @@ descriptions of events that served pizza?
 2. Only retrieve values from the table `event` that `event.name` matches those
 values
 
-
+Solutions are [here](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions#quiz-subqueries)
 
 ## Set Operations
 
@@ -3936,6 +3941,7 @@ Smaller Problems:
 
 ##### Think about how to solve this for 5 mins
 
+Solutions are [here](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions#quiz-with-clause-hard)  
 
 ## CASE Expressions
 
@@ -4080,6 +4086,7 @@ Club events. A score of various foods was given below. What is the average
 | meals | 2 |
 | veggie platter | 3 |
 
+Solutions are [here](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions#quiz-case-expressions)
 
 
 ## ORDER BY Clause
@@ -4341,6 +4348,7 @@ LIMIT 10;
 
 __Q:__ What are the top 10 highest priced items in expenses?
 
+Solutions are [here](https://github.com/NormallySane/IntroSQL/wiki/Quiz-Solutions#quiz-order-by-and-limit-clause)  
 
 ## Further Practice Questions?
 
