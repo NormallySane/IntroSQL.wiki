@@ -1232,12 +1232,9 @@ WHERE faculty = 'Math';
 __Part 5:__ What is the max of this number and 250?
 
 ```sql
-SELECT MAX(soc_budget)
-FROM (SELECT COUNT(*) * 7 AS soc_budget
-      FROM member
-      WHERE faculty = 'Math'
-      UNION
-      SELECT 250);
+SELECT MAX(COUNT(*) * 7, 250) 
+FROM member 
+WHERE faculty = 'Math';
 ```
 
 
@@ -1246,7 +1243,7 @@ FROM (SELECT COUNT(*) * 7 AS soc_budget
   <thead>
     <tr style="text-align: right;">
       <th></th>
-      <th>Max(soc_budget)</th>
+      <th>MAX(COUNT(*) * 7, 250)</th>
     </tr>
   </thead>
   <tbody>
@@ -1263,19 +1260,15 @@ FROM (SELECT COUNT(*) * 7 AS soc_budget
 Joining all of this up together:
 
 ```sql
-WITH soc_cost (expense) AS
-    (SELECT SUM(exp.price)
-     FROM event AS e INNER JOIN expenses AS exp
-       ON e.name = exp.event
+WITH soc_cost (expense) AS 
+    (SELECT SUM(exp.price) 
+     FROM event AS e INNER JOIN expenses AS exp 
+       ON e.name = exp.event 
      WHERE e.type = 'social'),
-soc_budget (budget) AS
-    (SELECT Max(soc_budget)
-     FROM (SELECT COUNT(*) * 7 AS soc_budget
-           FROM member
-           WHERE faculty = 'Math'
-           UNION
-           SELECT 250)
-    )
+soc_budget (budget) AS 
+    (SELECT MAX(COUNT(*) * 7, 250) 
+     FROM member 
+     WHERE faculty = 'Math')
 SELECT expense, budget, budget - expense
 FROM soc_cost CROSS JOIN soc_budget;
 ```
