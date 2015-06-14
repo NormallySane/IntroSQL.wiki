@@ -22,9 +22,10 @@
 ##How to Query in SQL  
 
 1. [Data Types](https://github.com/NormallySane/IntroSQL/wiki#data-types)  
-2. [Projection (SELECT Clause)](https://github.com/NormallySane/IntroSQL/wiki#projection-select-clause)  
-  1. [DISTINCT Prefix](https://github.com/NormallySane/IntroSQL/wiki#distinct-prefix)  
-  2. [Aliases](https://github.com/NormallySane/IntroSQL/wiki#alias)  
+2. [Projection (SELECT Clause)](https://github.com/NormallySane/IntroSQL/wiki#projection-select-clause)
+  1. [SQL Functions](https://github.com/NormallySane/IntroSQL/wiki#sql-functions)  
+  2. [DISTINCT Prefix](https://github.com/NormallySane/IntroSQL/wiki#distinct-prefix)  
+  3. [Aliases](https://github.com/NormallySane/IntroSQL/wiki#alias)  
 3. [Selection (WHERE Clause)](https://github.com/NormallySane/IntroSQL/wiki#selection-where-clause)  
   1. [Predicate Operators](https://github.com/NormallySane/IntroSQL/wiki#prediate-operators)  
   2. [LIKE Predicate](https://github.com/NormallySane/IntroSQL/wiki#like-predicate)  
@@ -49,7 +50,6 @@
   3. [Difference (EXCEPT)](https://github.com/NormallySane/IntroSQL/wiki#difference-except-operator)  
 8. [WITH Clause](https://github.com/NormallySane/IntroSQL/wiki#with-clause)  
 9. [CASE Expressions](https://github.com/NormallySane/IntroSQL/wiki#case-expressions)  
-10. [SQL Functions](https://github.com/NormallySane/IntroSQL/wiki#sql-functions)  
-11. [ORDER BY Clause](https://github.com/NormallySane/IntroSQL/wiki#order-by-clause)  
-12. [LIMIT Clause](https://github.com/NormallySane/IntroSQL/wiki#limit-clause)  
+10. [ORDER BY Clause](https://github.com/NormallySane/IntroSQL/wiki#order-by-clause)  
+11. [LIMIT Clause](https://github.com/NormallySane/IntroSQL/wiki#limit-clause)  
 
