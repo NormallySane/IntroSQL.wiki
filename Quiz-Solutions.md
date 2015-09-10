@@ -330,7 +330,6 @@ FROM event AS e;
 </table>
 </div>
 
-# Presentation 2
 ### Quiz: Filtering (WHERE Clause)
 
 __Q:__ What events for Stats Club are introductory talks?
