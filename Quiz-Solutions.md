@@ -1,15 +1,3 @@
-### Quiz: Normalization
-
-Normalize the following table:
-
-| Student Name | Quest ID | Course | Description | Section |
-|--------------|----------|--------|-------------|---------|
-| | | | | |
-
-<center>
-![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/quiz1sol.png)
-</center>
-
 ### Quiz: Relational Algebra
 
 __Q1:__ What kind of operation is performed on the following table?
