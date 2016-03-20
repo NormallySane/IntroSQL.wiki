@@ -272,12 +272,12 @@ Data goes through three forms until it is fully utilizied by a  relational datab
 
 A report of the event would look something like:
 
-![alt text](Images/Event_report.png)
+![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/Event_report.png)
 
 
 We first need to tabulate the data:
 
-![alt text](Images/Event_report_table.png)
+![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/Event_report_table.png)
 
 However this is not enough, the data is not in a form that can be easily recognized by computers.
 - How do you add new events?
@@ -290,7 +290,7 @@ __First Normalized Form:__ Each attribute contains only atomic values and only a
 
 __Example:__ To bring the data into 1st normalized form we need to break the table into two tables: Event, and Expenses:
 
-![alt text](Images/Event_report_table_1st.png)
+![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/Event_report_table_1st.png)
 - This contains all of the information before but is more organized for the computers to deal with
 - Still not enough, a mispelling of an event or type could make the database think there is a new event
 
@@ -301,7 +301,7 @@ __Second Normalized Form:__ Each attribute in the table is dependent on the enti
 __Example:__ To bring the data into 2nd normalized form, we need to break the Event table again. 
 Let's break the table so we get important description of the events (name, type, presenter, organizer, etc.) and a list of members that attended each event.
 
-![alt text](Images/Event_report_table_2nd.png)
+![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/Event_report_table_2nd.png)
 - Attendance is 2nd normalized form if we consider the primary key as the tuple of event and quest ID.
 - Attendance still has redundant information, several members can attend multiple events or none at all
 
@@ -311,7 +311,7 @@ __Third Normalized Form:__ All non-primary key attributes are not determined by 
 
 __Example:__ The information on each member (name, email, etc.) is not determined by the event. We need to break the attendance table to bring into 3rd normalized form: attendance and members.
 
-![alt text](Images/Event_report_table_3rd.png)
+![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/Event_report_table_3rd.png)
 
 
 
@@ -3291,6 +3291,10 @@ SELECT ... FROM ...
 - Just __UNION__ removes duplicates, while __UNION ALL__ keeps all rows from
 both result sets.
 
+![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/Union.png)
+
+![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/Union_all.png)
+
 __Example:__ Suppose are you need to contact everyone involved in Stats Club:
 members and execs.
 What are the names, email addresses, and phone numbers (if you have them) of all
@@ -3591,6 +3595,8 @@ INTERSECT
 SELECT ... FROM ...;
 ```
 
+![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/Intersect.png)
+
 __Example:__ What Stats Club execs have also signed up as Stats Club members?
 
 ```sql
@@ -3658,9 +3664,12 @@ SELECT ... FROM ...
 
     - If B has a row in common with A then all rows matching that row is removed
 
+![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/Except.png)
 - The optional ALL uses the bag semantics version.
     - If B has a row in common with A then only the number of common rows in B
 rows matching that row is removed
+
+![alt text](https://github.com/NormallySane/IntroSQL/blob/master/Images/Except_all.png)
 
 __Example:__ What Stats Club members are not execs?
 
