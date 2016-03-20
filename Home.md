@@ -80,9 +80,65 @@ otherwise it will create a new table
 - SQLite functionality can also be extended by [various user created
 extensions](http://www.sqlite.org/contrib)
 
+
+# Quick Summary of SQL  
+SQL is a database programming language based on tables (_relations_) with named columns (_attributes_) and unnamed rows.
+
+```SQL
+SELECT * 
+FROM example;
+```
+
+
+
+<div>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>number</th>
+      <th>floating</th>
+      <th>string</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>23.23</td>
+      <td>this</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>3232</td>
+      <td>-21.23</td>
+      <td>is</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>11</td>
+      <td>-2.00</td>
+      <td>a</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>-23</td>
+      <td>54.00</td>
+      <td>string</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>2</td>
+      <td>NaN</td>
+      <td>concatenated</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
 # Motivation
 
-__Q:__ Why learn a database lanugage?
+__Q:__ Why learn a database language?
 
 - Data is rarely tidy as they are in many stats courses
 - Most of the time the data we want (outside of assignments) is in a database
@@ -197,6 +253,67 @@ single instance of object B.
 4. __Many to many relationships:__ For many instances of object A, there are a
 many possible instances of object B.
     - Many students take many courses
+
+## Normalization
+
+__Database Normalization__ is a process in relational databases to minimize redundacy. Data can be constructed so that additions, deletions, and modifications can be made in just one table.  
+
+Data goes through three forms until it is fully utilizied by a  relational database:
+
+1. __First Normalized Form:__ 
+    - A two-dimensional table
+    - All entries are the same datatype
+    - Each row, column pair contains only a single value
+    - Each row is unique
+2. __Second Normalized Form:__ 
+    - Each attribute in the table is dependent on the entity it is describing (dependent on the primary key)
+3. __Third Normalized Form:__ 
+    - All non-primary key attributes are not determined by any other non-primary key attributes
+
+A report of the event would look something like:
+
+![alt text](Images/Event_report.png)
+
+
+We first need to tabulate the data:
+
+![alt text](Images/Event_report_table.png)
+
+However this is not enough, the data is not in a form that can be easily recognized by computers.
+- How do you add new events?
+- What about members that attend multiple events?
+    - that attend no events?
+
+### 1st Normalization
+
+__First Normalized Form:__ Each attribute contains only atomic values and only a single value from that domain
+
+__Example:__ To bring the data into 1st normalized form we need to break the table into two tables: Event, and Expenses:
+
+![alt text](Images/Event_report_table_1st.png)
+- This contains all of the information before but is more organized for the computers to deal with
+- Still not enough, a mispelling of an event or type could make the database think there is a new event
+
+### 2nd Normalization
+
+__Second Normalized Form:__ Each attribute in the table is dependent on the entity it is describing (dependent on the primary key).
+
+__Example:__ To bring the data into 2nd normalized form, we need to break the Event table again. 
+Let's break the table so we get important description of the events (name, type, presenter, organizer, etc.) and a list of members that attended each event.
+
+![alt text](Images/Event_report_table_2nd.png)
+- Attendance is 2nd normalized form if we consider the primary key as the tuple of event and quest ID.
+- Attendance still has redundant information, several members can attend multiple events or none at all
+
+### 3rd Normalization
+
+__Third Normalized Form:__ All non-primary key attributes are not determined by any other non-primary key attributes.
+
+__Example:__ The information on each member (name, email, etc.) is not determined by the event. We need to break the attendance table to bring into 3rd normalized form: attendance and members.
+
+![alt text](Images/Event_report_table_3rd.png)
+
+
 
 ### Primary Keys and Foreign Keys
 
@@ -602,7 +719,7 @@ FROM event;
 ```
 
 
-<div style="max-height:1000px;max-width:1500px;overflow:auto;">
+<div>
 <table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -617,74 +734,71 @@ FROM event;
   <tbody>
     <tr>
       <th>0</th>
-      <td>             BOT</td>
-      <td>      social</td>
-      <td> 2015-01-28 19:00:00</td>
-      <td> 2015-01-28 22:00:00</td>
-      <td>   C &amp; D</td>
+      <td>Begining of Term</td>
+      <td>social</td>
+      <td>2015-01-28 19:00:00</td>
+      <td>2015-01-28 22:00:00</td>
+      <td>C &amp; D</td>
     </tr>
     <tr>
       <th>1</th>
-      <td>             EOT</td>
-      <td>      social</td>
-      <td>                None</td>
-      <td>                None</td>
-      <td>    None</td>
+      <td>End of Term</td>
+      <td>social</td>
+      <td>None</td>
+      <td>None</td>
+      <td>None</td>
     </tr>
     <tr>
       <th>2</th>
-      <td> Intro to Hadoop</td>
-      <td> educational</td>
-      <td>                None</td>
-      <td>                None</td>
-      <td>    None</td>
+      <td>Intro to Hadoop</td>
+      <td>educational</td>
+      <td>2015-03-25 14:30:00</td>
+      <td>2015-03-25 16:00:00</td>
+      <td>M3-3103</td>
     </tr>
     <tr>
       <th>3</th>
-      <td>    Intro to SQL</td>
-      <td> educational</td>
-      <td> 2015-02-05 18:00:00</td>
-      <td> 2015-02-05 19:30:00</td>
-      <td> MC-3003</td>
+      <td>Intro to SQL</td>
+      <td>educational</td>
+      <td>2015-02-05 18:00:00</td>
+      <td>2015-02-05 19:30:00</td>
+      <td>MC-3003</td>
     </tr>
     <tr>
       <th>4</th>
-      <td>       Prof Talk</td>
-      <td> educational</td>
-      <td>                None</td>
-      <td>                None</td>
-      <td>    None</td>
+      <td>Prof Talk: Machine Learning</td>
+      <td>educational</td>
+      <td>2015-03-03 15:00:00</td>
+      <td>2015-03-03 16:00:00</td>
+      <td>M3-2134</td>
     </tr>
     <tr>
       <th>5</th>
-      <td>  Intro to SQL 2</td>
-      <td> educational</td>
-      <td>                None</td>
-      <td>                None</td>
-      <td>    None</td>
+      <td>Prof Talk 2</td>
+      <td>educational</td>
+      <td>None</td>
+      <td>None</td>
+      <td>None</td>
     </tr>
     <tr>
       <th>6</th>
-      <td>     Prof Talk 2</td>
-      <td> educational</td>
-      <td>                None</td>
-      <td>                None</td>
-      <td>    None</td>
+      <td>Intro to SQL: Basic Queries</td>
+      <td>educational</td>
+      <td>2015-03-09 18:00:00</td>
+      <td>2015-03-09 19:30:00</td>
+      <td>MC-3003</td>
     </tr>
     <tr>
       <th>7</th>
-      <td>     Prof Talk 3</td>
-      <td> educational</td>
-      <td>                None</td>
-      <td>                None</td>
-      <td>    None</td>
+      <td>Intro to SQL: Advanced Queries</td>
+      <td>educational</td>
+      <td>2015-03-12 18:00:00</td>
+      <td>2015-03-12 19:30:00</td>
+      <td>MC-3003</td>
     </tr>
   </tbody>
 </table>
 </div>
-
-
-
 ### Quiz: FROM Clause
 
 __Q:__ Who are the execs for Stats Club, and what are their positions, and
@@ -861,7 +975,8 @@ SELECT DISTINCT event
 FROM attendance;
 ```
 
-<div style="max-height:1000px;max-width:1500px;overflow:auto;">
+
+<div>
 <table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -872,37 +987,39 @@ FROM attendance;
   <tbody>
     <tr>
       <th>0</th>
-      <td>    Intro to SQL</td>
+      <td>Intro to SQL</td>
     </tr>
     <tr>
       <th>1</th>
-      <td>             BOT</td>
+      <td>Begining of Term</td>
     </tr>
     <tr>
       <th>2</th>
-      <td>             EOT</td>
+      <td>End of Term</td>
     </tr>
     <tr>
       <th>3</th>
-      <td> Intro to Hadoop</td>
+      <td>Intro to Hadoop</td>
     </tr>
     <tr>
       <th>4</th>
-      <td>  Intro to SQL 2</td>
+      <td>Intro to SQL: Basic Queries</td>
     </tr>
     <tr>
       <th>5</th>
-      <td>       Prof Talk</td>
+      <td>Prof Talk: Machine Learning</td>
     </tr>
     <tr>
       <th>6</th>
-      <td>     Prof Talk 2</td>
+      <td>Prof Talk 2</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>Intro to SQL: Advanced Queries</td>
     </tr>
   </tbody>
 </table>
 </div>
-
-
 
 ### Quiz: DISTINCT
 
@@ -1015,39 +1132,53 @@ WHERE type = 'social';
 ```
 
 
-<div style="max-height:1000px;max-width:1500px;overflow:auto;">
+<div>
 <table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
       <th></th>
       <th>name</th>
       <th>type</th>
+      <th>presenter</th>
+      <th>organizer</th>
+      <th>poster</th>
       <th>start_time</th>
       <th>end_time</th>
       <th>location</th>
+      <th>budget</th>
+      <th>Description</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <th>0</th>
-      <td> BOT</td>
-      <td> social</td>
-      <td> 2015-01-28 19:00:00</td>
-      <td> 2015-01-28 22:00:00</td>
-      <td> C &amp; D</td>
+      <td>Begining of Term</td>
+      <td>social</td>
+      <td>None</td>
+      <td>judith</td>
+      <td>judith</td>
+      <td>2015-01-28 19:00:00</td>
+      <td>2015-01-28 22:00:00</td>
+      <td>C &amp; D</td>
+      <td>90.0</td>
+      <td>Come and play games with your fellow stats Clu...</td>
     </tr>
     <tr>
       <th>1</th>
-      <td> EOT</td>
-      <td> social</td>
-      <td>                None</td>
-      <td>                None</td>
-      <td>  None</td>
+      <td>End of Term</td>
+      <td>social</td>
+      <td>None</td>
+      <td>dominick</td>
+      <td>dominick</td>
+      <td>None</td>
+      <td>None</td>
+      <td>None</td>
+      <td>160.0</td>
+      <td>End of Term social at a local Pub. A joint eve...</td>
     </tr>
   </tbody>
 </table>
 </div>
-
 
 
 ### Prediate Operators
@@ -1154,7 +1285,8 @@ WHERE event != ALL (SELECT name
                     WHERE type = 'social');
 ```
 
-<div style="max-height:1000px;max-width:1500px;overflow:auto;">
+
+<div>
 <table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -1166,130 +1298,116 @@ WHERE event != ALL (SELECT name
   </thead>
   <tbody>
     <tr>
-      <th>0 </th>
-      <td>                   Intro to SQL</td>
-      <td>   pizza</td>
-      <td> 87.43</td>
+      <th>0</th>
+      <td>Intro to SQL</td>
+      <td>pizza</td>
+      <td>87.43</td>
     </tr>
     <tr>
-      <th>1 </th>
-      <td>                   Intro to SQL</td>
-      <td>     pop</td>
-      <td> 15.34</td>
+      <th>1</th>
+      <td>Intro to SQL</td>
+      <td>pop</td>
+      <td>15.34</td>
     </tr>
     <tr>
-      <th>2 </th>
-      <td>                Intro to Hadoop</td>
-      <td>  coffee</td>
-      <td> 23.12</td>
+      <th>2</th>
+      <td>Intro to Hadoop</td>
+      <td>coffee</td>
+      <td>23.12</td>
     </tr>
     <tr>
-      <th>3 </th>
-      <td>                Intro to Hadoop</td>
-      <td>   water</td>
-      <td> 10.23</td>
+      <th>3</th>
+      <td>Intro to Hadoop</td>
+      <td>water</td>
+      <td>10.23</td>
     </tr>
     <tr>
-      <th>4 </th>
-      <td>                Intro to Hadoop</td>
-      <td>  donuts</td>
-      <td> 53.23</td>
+      <th>4</th>
+      <td>Intro to Hadoop</td>
+      <td>donuts</td>
+      <td>53.23</td>
     </tr>
     <tr>
-      <th>5 </th>
-      <td>                Intro to Hadoop</td>
-      <td> cookies</td>
-      <td> 10.23</td>
+      <th>5</th>
+      <td>Intro to Hadoop</td>
+      <td>cookies</td>
+      <td>10.23</td>
     </tr>
     <tr>
-      <th>6 </th>
-      <td>    Intro to SQL: Basic Queries</td>
-      <td> cookies</td>
-      <td> 10.23</td>
+      <th>6</th>
+      <td>Intro to SQL: Basic Queries</td>
+      <td>cookies</td>
+      <td>10.23</td>
     </tr>
     <tr>
-      <th>7 </th>
-      <td>    Intro to SQL: Basic Queries</td>
-      <td>  donuts</td>
-      <td> 20.34</td>
+      <th>7</th>
+      <td>Intro to SQL: Basic Queries</td>
+      <td>donuts</td>
+      <td>20.34</td>
     </tr>
     <tr>
-      <th>8 </th>
-      <td>    Intro to SQL: Basic Queries</td>
-      <td>     pop</td>
-      <td> 21.54</td>
+      <th>8</th>
+      <td>Intro to SQL: Basic Queries</td>
+      <td>pop</td>
+      <td>21.54</td>
     </tr>
     <tr>
-      <th>9 </th>
-      <td>    Intro to SQL: Basic Queries</td>
-      <td>   water</td>
-      <td> 10.52</td>
+      <th>9</th>
+      <td>Intro to SQL: Basic Queries</td>
+      <td>water</td>
+      <td>10.52</td>
     </tr>
     <tr>
       <th>10</th>
-      <td>                      Prof Talk</td>
-      <td>     pop</td>
-      <td> 20.31</td>
+      <td>Prof Talk: Machine Learning</td>
+      <td>pop</td>
+      <td>20.31</td>
     </tr>
     <tr>
       <th>11</th>
-      <td>                      Prof Talk</td>
-      <td>   pizza</td>
-      <td> 62.56</td>
+      <td>Prof Talk: Machine Learning</td>
+      <td>pizza</td>
+      <td>62.56</td>
     </tr>
     <tr>
       <th>12</th>
-      <td>                    Prof Talk 2</td>
-      <td>   pizza</td>
-      <td> 61.56</td>
+      <td>Prof Talk 2</td>
+      <td>pizza</td>
+      <td>61.56</td>
     </tr>
     <tr>
       <th>13</th>
-      <td>                    Prof Talk 2</td>
-      <td>     pop</td>
-      <td> 15.65</td>
+      <td>Prof Talk 2</td>
+      <td>pop</td>
+      <td>15.65</td>
     </tr>
     <tr>
       <th>14</th>
-      <td>                    Prof Talk 3</td>
-      <td>   pizza</td>
-      <td> 62.45</td>
+      <td>Intro to SQL: Advanced Queries</td>
+      <td>cookies</td>
+      <td>10.23</td>
     </tr>
     <tr>
       <th>15</th>
-      <td>                    Prof Talk 3</td>
-      <td>     pop</td>
-      <td> 13.23</td>
+      <td>Intro to SQL: Advanced Queries</td>
+      <td>donuts</td>
+      <td>20.34</td>
     </tr>
     <tr>
       <th>16</th>
-      <td> Intro to SQL: Advanced Queries</td>
-      <td> cookies</td>
-      <td> 10.23</td>
+      <td>Intro to SQL: Advanced Queries</td>
+      <td>pop</td>
+      <td>21.54</td>
     </tr>
     <tr>
       <th>17</th>
-      <td> Intro to SQL: Advanced Queries</td>
-      <td>  donuts</td>
-      <td> 20.34</td>
-    </tr>
-    <tr>
-      <th>18</th>
-      <td> Intro to SQL: Advanced Queries</td>
-      <td>     pop</td>
-      <td> 21.54</td>
-    </tr>
-    <tr>
-      <th>19</th>
-      <td> Intro to SQL: Advanced Queries</td>
-      <td>   water</td>
-      <td> 10.52</td>
+      <td>Intro to SQL: Advanced Queries</td>
+      <td>water</td>
+      <td>10.52</td>
     </tr>
   </tbody>
 </table>
 </div>
-
-
 
 
 #### AND, OR Operators
@@ -1422,7 +1540,7 @@ GROUP BY type;
 ```
 
 
-<div style="max-height:1000px;max-width:1500px;overflow:auto;">
+<div>
 <table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -1434,18 +1552,17 @@ GROUP BY type;
   <tbody>
     <tr>
       <th>0</th>
-      <td> educational</td>
-      <td> 6</td>
+      <td>educational</td>
+      <td>6</td>
     </tr>
     <tr>
       <th>1</th>
-      <td>      social</td>
-      <td> 2</td>
+      <td>social</td>
+      <td>2</td>
     </tr>
   </tbody>
 </table>
 </div>
-
 
 
 ### HAVING Clause
@@ -2373,7 +2490,8 @@ ORDER BY events_attended;
 ```
 
 
-<div style="max-height:1000px;max-width:1500px;overflow:auto;">
+
+<div>
 <table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -2384,164 +2502,164 @@ ORDER BY events_attended;
   </thead>
   <tbody>
     <tr>
-      <th>0 </th>
-      <td>       John J. Oquendo</td>
-      <td> 1</td>
+      <th>0</th>
+      <td>John J. Oquendo</td>
+      <td>1</td>
     </tr>
     <tr>
-      <th>1 </th>
-      <td>      James M. Eddings</td>
-      <td> 2</td>
+      <th>1</th>
+      <td>Melissa R. Anderson</td>
+      <td>2</td>
     </tr>
     <tr>
-      <th>2 </th>
-      <td>   Melissa R. Anderson</td>
-      <td> 2</td>
+      <th>2</th>
+      <td>Melvin O. Martin</td>
+      <td>2</td>
     </tr>
     <tr>
-      <th>3 </th>
-      <td>      Melvin O. Martin</td>
-      <td> 2</td>
+      <th>3</th>
+      <td>Mina W. Lawrence</td>
+      <td>2</td>
     </tr>
     <tr>
-      <th>4 </th>
-      <td>      Mina W. Lawrence</td>
-      <td> 2</td>
+      <th>4</th>
+      <td>Ann W. McLaughlin</td>
+      <td>3</td>
     </tr>
     <tr>
-      <th>5 </th>
-      <td>     Ann W. McLaughlin</td>
-      <td> 3</td>
+      <th>5</th>
+      <td>Bobbie D. Mathews</td>
+      <td>3</td>
     </tr>
     <tr>
-      <th>6 </th>
-      <td>     Bobbie D. Mathews</td>
-      <td> 3</td>
+      <th>6</th>
+      <td>James M. Eddings</td>
+      <td>3</td>
     </tr>
     <tr>
-      <th>7 </th>
-      <td>      Janelle T. Smith</td>
-      <td> 3</td>
+      <th>7</th>
+      <td>Austin K. Gilliard</td>
+      <td>4</td>
     </tr>
     <tr>
-      <th>8 </th>
-      <td>  Mildred F. Hottinger</td>
-      <td> 3</td>
+      <th>8</th>
+      <td>Janelle T. Smith</td>
+      <td>4</td>
     </tr>
     <tr>
-      <th>9 </th>
-      <td> Phillip C. Mascarenas</td>
-      <td> 3</td>
+      <th>9</th>
+      <td>Jeff M. Wright</td>
+      <td>4</td>
     </tr>
     <tr>
       <th>10</th>
-      <td>          Ryan T. Luby</td>
-      <td> 3</td>
+      <td>Mildred F. Hottinger</td>
+      <td>4</td>
     </tr>
     <tr>
       <th>11</th>
-      <td>      Vivian R. Donley</td>
-      <td> 3</td>
+      <td>Phillip C. Mascarenas</td>
+      <td>4</td>
     </tr>
     <tr>
       <th>12</th>
-      <td>      Arnold J. Fuller</td>
-      <td> 4</td>
+      <td>Ryan T. Luby</td>
+      <td>4</td>
     </tr>
     <tr>
       <th>13</th>
-      <td>    Austin K. Gilliard</td>
-      <td> 4</td>
+      <td>Vivian R. Donley</td>
+      <td>4</td>
     </tr>
     <tr>
       <th>14</th>
-      <td>        Jeff M. Wright</td>
-      <td> 4</td>
+      <td>Arnold J. Fuller</td>
+      <td>5</td>
     </tr>
     <tr>
       <th>15</th>
-      <td>     Kelly S. Ferguson</td>
-      <td> 4</td>
+      <td>Dominick Byrd</td>
+      <td>5</td>
     </tr>
     <tr>
       <th>16</th>
-      <td>      Nancy P. Jackson</td>
-      <td> 4</td>
+      <td>Kelly S. Ferguson</td>
+      <td>5</td>
     </tr>
     <tr>
       <th>17</th>
-      <td>      Ralph L. Waldrop</td>
-      <td> 4</td>
+      <td>Nancy P. Jackson</td>
+      <td>5</td>
     </tr>
     <tr>
       <th>18</th>
-      <td>            Ruben Lamb</td>
-      <td> 4</td>
+      <td>Ralph L. Waldrop</td>
+      <td>5</td>
     </tr>
     <tr>
       <th>19</th>
-      <td>       Billy L. Hunter</td>
-      <td> 5</td>
+      <td>Ruben Lamb</td>
+      <td>5</td>
     </tr>
     <tr>
       <th>20</th>
-      <td>   Deborah D. Helfrich</td>
-      <td> 5</td>
+      <td>Billy L. Hunter</td>
+      <td>6</td>
     </tr>
     <tr>
       <th>21</th>
-      <td>         Dominick Byrd</td>
-      <td> 5</td>
+      <td>Deborah D. Helfrich</td>
+      <td>6</td>
     </tr>
     <tr>
       <th>22</th>
-      <td>     Frances A. Miller</td>
-      <td> 5</td>
+      <td>Frances A. Miller</td>
+      <td>6</td>
     </tr>
     <tr>
       <th>23</th>
-      <td>         Fred E. Finch</td>
-      <td> 5</td>
+      <td>Fred E. Finch</td>
+      <td>6</td>
     </tr>
     <tr>
       <th>24</th>
-      <td>        Joseph L. Wood</td>
-      <td> 5</td>
+      <td>Joseph L. Wood</td>
+      <td>6</td>
     </tr>
     <tr>
       <th>25</th>
-      <td>     Judith B. Gibbons</td>
-      <td> 5</td>
+      <td>Judith B. Gibbons</td>
+      <td>6</td>
     </tr>
     <tr>
       <th>26</th>
-      <td>    Robert B. Williams</td>
-      <td> 5</td>
+      <td>Robert B. Williams</td>
+      <td>6</td>
     </tr>
     <tr>
       <th>27</th>
-      <td> Stephanie R. Matthews</td>
-      <td> 5</td>
+      <td>Stephanie R. Matthews</td>
+      <td>6</td>
     </tr>
     <tr>
       <th>28</th>
-      <td>   Tameika M. McMaster</td>
-      <td> 5</td>
+      <td>Tameika M. McMaster</td>
+      <td>6</td>
     </tr>
     <tr>
       <th>29</th>
-      <td>         Elaine S. Ott</td>
-      <td> 6</td>
+      <td>Elaine S. Ott</td>
+      <td>7</td>
     </tr>
     <tr>
       <th>30</th>
-      <td>       Daniel J. Moore</td>
-      <td> 7</td>
+      <td>Daniel J. Moore</td>
+      <td>8</td>
     </tr>
     <tr>
       <th>31</th>
-      <td>     Patrick Robertson</td>
-      <td> 7</td>
+      <td>Patrick Robertson</td>
+      <td>8</td>
     </tr>
   </tbody>
 </table>
@@ -2579,7 +2697,7 @@ ORDER BY events_attended;
 ```
 
 
-<div style="max-height:1000px;max-width:1500px;overflow:auto;">
+<div>
 <table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -2590,180 +2708,178 @@ ORDER BY events_attended;
   </thead>
   <tbody>
     <tr>
-      <th>0 </th>
-      <td>        Darrell Aucoin</td>
-      <td> 0</td>
+      <th>0</th>
+      <td>Darrell Aucoin</td>
+      <td>0</td>
     </tr>
     <tr>
-      <th>1 </th>
-      <td>         James A. Foxt</td>
-      <td> 0</td>
+      <th>1</th>
+      <td>James A. Foxt</td>
+      <td>0</td>
     </tr>
     <tr>
-      <th>2 </th>
-      <td>       John J. Oquendo</td>
-      <td> 1</td>
+      <th>2</th>
+      <td>John J. Oquendo</td>
+      <td>1</td>
     </tr>
     <tr>
-      <th>3 </th>
-      <td>      James M. Eddings</td>
-      <td> 2</td>
+      <th>3</th>
+      <td>Melissa R. Anderson</td>
+      <td>2</td>
     </tr>
     <tr>
-      <th>4 </th>
-      <td>   Melissa R. Anderson</td>
-      <td> 2</td>
+      <th>4</th>
+      <td>Melvin O. Martin</td>
+      <td>2</td>
     </tr>
     <tr>
-      <th>5 </th>
-      <td>      Melvin O. Martin</td>
-      <td> 2</td>
+      <th>5</th>
+      <td>Mina W. Lawrence</td>
+      <td>2</td>
     </tr>
     <tr>
-      <th>6 </th>
-      <td>      Mina W. Lawrence</td>
-      <td> 2</td>
+      <th>6</th>
+      <td>Ann W. McLaughlin</td>
+      <td>3</td>
     </tr>
     <tr>
-      <th>7 </th>
-      <td>     Ann W. McLaughlin</td>
-      <td> 3</td>
+      <th>7</th>
+      <td>Bobbie D. Mathews</td>
+      <td>3</td>
     </tr>
     <tr>
-      <th>8 </th>
-      <td>     Bobbie D. Mathews</td>
-      <td> 3</td>
+      <th>8</th>
+      <td>James M. Eddings</td>
+      <td>3</td>
     </tr>
     <tr>
-      <th>9 </th>
-      <td>      Janelle T. Smith</td>
-      <td> 3</td>
+      <th>9</th>
+      <td>Austin K. Gilliard</td>
+      <td>4</td>
     </tr>
     <tr>
       <th>10</th>
-      <td>  Mildred F. Hottinger</td>
-      <td> 3</td>
+      <td>Janelle T. Smith</td>
+      <td>4</td>
     </tr>
     <tr>
       <th>11</th>
-      <td> Phillip C. Mascarenas</td>
-      <td> 3</td>
+      <td>Jeff M. Wright</td>
+      <td>4</td>
     </tr>
     <tr>
       <th>12</th>
-      <td>          Ryan T. Luby</td>
-      <td> 3</td>
+      <td>Mildred F. Hottinger</td>
+      <td>4</td>
     </tr>
     <tr>
       <th>13</th>
-      <td>      Vivian R. Donley</td>
-      <td> 3</td>
+      <td>Phillip C. Mascarenas</td>
+      <td>4</td>
     </tr>
     <tr>
       <th>14</th>
-      <td>      Arnold J. Fuller</td>
-      <td> 4</td>
+      <td>Ryan T. Luby</td>
+      <td>4</td>
     </tr>
     <tr>
       <th>15</th>
-      <td>    Austin K. Gilliard</td>
-      <td> 4</td>
+      <td>Vivian R. Donley</td>
+      <td>4</td>
     </tr>
     <tr>
       <th>16</th>
-      <td>        Jeff M. Wright</td>
-      <td> 4</td>
+      <td>Arnold J. Fuller</td>
+      <td>5</td>
     </tr>
     <tr>
       <th>17</th>
-      <td>     Kelly S. Ferguson</td>
-      <td> 4</td>
+      <td>Dominick Byrd</td>
+      <td>5</td>
     </tr>
     <tr>
       <th>18</th>
-      <td>      Nancy P. Jackson</td>
-      <td> 4</td>
+      <td>Kelly S. Ferguson</td>
+      <td>5</td>
     </tr>
     <tr>
       <th>19</th>
-      <td>      Ralph L. Waldrop</td>
-      <td> 4</td>
+      <td>Nancy P. Jackson</td>
+      <td>5</td>
     </tr>
     <tr>
       <th>20</th>
-      <td>            Ruben Lamb</td>
-      <td> 4</td>
+      <td>Ralph L. Waldrop</td>
+      <td>5</td>
     </tr>
     <tr>
       <th>21</th>
-      <td>       Billy L. Hunter</td>
-      <td> 5</td>
+      <td>Ruben Lamb</td>
+      <td>5</td>
     </tr>
     <tr>
       <th>22</th>
-      <td>   Deborah D. Helfrich</td>
-      <td> 5</td>
+      <td>Billy L. Hunter</td>
+      <td>6</td>
     </tr>
     <tr>
       <th>23</th>
-      <td>         Dominick Byrd</td>
-      <td> 5</td>
+      <td>Deborah D. Helfrich</td>
+      <td>6</td>
     </tr>
     <tr>
       <th>24</th>
-      <td>     Frances A. Miller</td>
-      <td> 5</td>
+      <td>Frances A. Miller</td>
+      <td>6</td>
     </tr>
     <tr>
       <th>25</th>
-      <td>         Fred E. Finch</td>
-      <td> 5</td>
+      <td>Fred E. Finch</td>
+      <td>6</td>
     </tr>
     <tr>
       <th>26</th>
-      <td>        Joseph L. Wood</td>
-      <td> 5</td>
+      <td>Joseph L. Wood</td>
+      <td>6</td>
     </tr>
     <tr>
       <th>27</th>
-      <td>     Judith B. Gibbons</td>
-      <td> 5</td>
+      <td>Judith B. Gibbons</td>
+      <td>6</td>
     </tr>
     <tr>
       <th>28</th>
-      <td>    Robert B. Williams</td>
-      <td> 5</td>
+      <td>Robert B. Williams</td>
+      <td>6</td>
     </tr>
     <tr>
       <th>29</th>
-      <td> Stephanie R. Matthews</td>
-      <td> 5</td>
+      <td>Stephanie R. Matthews</td>
+      <td>6</td>
     </tr>
     <tr>
       <th>30</th>
-      <td>   Tameika M. McMaster</td>
-      <td> 5</td>
+      <td>Tameika M. McMaster</td>
+      <td>6</td>
     </tr>
     <tr>
       <th>31</th>
-      <td>         Elaine S. Ott</td>
-      <td> 6</td>
+      <td>Elaine S. Ott</td>
+      <td>7</td>
     </tr>
     <tr>
       <th>32</th>
-      <td>       Daniel J. Moore</td>
-      <td> 7</td>
+      <td>Daniel J. Moore</td>
+      <td>8</td>
     </tr>
     <tr>
       <th>33</th>
-      <td>     Patrick Robertson</td>
-      <td> 7</td>
+      <td>Patrick Robertson</td>
+      <td>8</td>
     </tr>
   </tbody>
 </table>
 </div>
-
-
 
 ### Natural Join
 
@@ -2976,7 +3092,8 @@ WHERE e.questid IN (SELECT poster FROM event);
 ```
 
 
-<div style="max-height:1000px;max-width:1500px;overflow:auto;">
+
+<div>
 <table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -2988,28 +3105,32 @@ WHERE e.questid IN (SELECT poster FROM event);
   <tbody>
     <tr>
       <th>0</th>
-      <td>     Dominick Byrd</td>
-      <td> Events</td>
+      <td>Darrell Aucoin</td>
+      <td>President</td>
     </tr>
     <tr>
       <th>1</th>
-      <td>    Gilberto Cross</td>
-      <td> Events</td>
+      <td>Dominick Byrd</td>
+      <td>Events</td>
     </tr>
     <tr>
       <th>2</th>
-      <td> Judith B. Gibbons</td>
-      <td> Events</td>
+      <td>Gilberto Cross</td>
+      <td>Events</td>
     </tr>
     <tr>
       <th>3</th>
-      <td> Patrick Robertson</td>
-      <td> Events</td>
+      <td>Judith B. Gibbons</td>
+      <td>Events</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>Patrick Robertson</td>
+      <td>Events</td>
     </tr>
   </tbody>
 </table>
 </div>
-
 
 
 ### Correlated Subqueries
@@ -3742,7 +3863,7 @@ FROM event AS e INNER JOIN cost ON e.name = cost.event;
 ```
 
 
-<div style="max-height:1000px;max-width:1500px;overflow:auto;">
+<div>
 <table border="1" class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -3756,64 +3877,63 @@ FROM event AS e INNER JOIN cost ON e.name = cost.event;
   <tbody>
     <tr>
       <th>0</th>
-      <td>             BOT</td>
-      <td>      social</td>
-      <td>  90.0</td>
-      <td>  58.57</td>
+      <td>Begining of Term</td>
+      <td>social</td>
+      <td>90.0</td>
+      <td>58.57</td>
     </tr>
     <tr>
       <th>1</th>
-      <td>             EOT</td>
-      <td>      social</td>
-      <td> 160.0</td>
-      <td> 160.65</td>
+      <td>End of Term</td>
+      <td>social</td>
+      <td>160.0</td>
+      <td>160.65</td>
     </tr>
     <tr>
       <th>2</th>
-      <td> Intro to Hadoop</td>
-      <td> educational</td>
-      <td>  90.0</td>
-      <td>  96.81</td>
+      <td>Intro to Hadoop</td>
+      <td>educational</td>
+      <td>90.0</td>
+      <td>96.81</td>
     </tr>
     <tr>
       <th>3</th>
-      <td>    Intro to SQL</td>
-      <td> educational</td>
-      <td>  90.0</td>
-      <td> 102.77</td>
+      <td>Intro to SQL</td>
+      <td>educational</td>
+      <td>90.0</td>
+      <td>102.77</td>
     </tr>
     <tr>
       <th>4</th>
-      <td>  Intro to SQL 2</td>
-      <td> educational</td>
-      <td>   200</td>
-      <td>  62.63</td>
+      <td>Intro to SQL: Advanced Queries</td>
+      <td>educational</td>
+      <td>100.0</td>
+      <td>62.63</td>
     </tr>
     <tr>
       <th>5</th>
-      <td>       Prof Talk</td>
-      <td> educational</td>
-      <td>  90.0</td>
-      <td>  82.87</td>
+      <td>Intro to SQL: Basic Queries</td>
+      <td>educational</td>
+      <td>100.0</td>
+      <td>62.63</td>
     </tr>
     <tr>
       <th>6</th>
-      <td>     Prof Talk 2</td>
-      <td> educational</td>
-      <td>  90.0</td>
-      <td>  77.21</td>
+      <td>Prof Talk 2</td>
+      <td>educational</td>
+      <td>90.0</td>
+      <td>77.21</td>
     </tr>
     <tr>
       <th>7</th>
-      <td>     Prof Talk 3</td>
-      <td> educational</td>
-      <td>  90.0</td>
-      <td>  75.68</td>
+      <td>Prof Talk: Machine Learning</td>
+      <td>educational</td>
+      <td>90.0</td>
+      <td>82.87</td>
     </tr>
   </tbody>
 </table>
 </div>
-
 
 
 ### Quiz: WITH Clause (HARD)
